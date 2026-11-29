@@ -163,6 +163,12 @@ $test('unknown paths are 404 and noindex', function () use ($page, $assert) {
     $assert($page('jeebhar.com', '/?utm_source=x')['status'] === 200, 'query string on home');
 });
 
+$test('the About section is in the crawlable copy, in the domain language', function () use ($page, $assert) {
+    $de = $page('jeebhar.de')['html'];
+    $assert(str_contains($de, '<section id="about"><h2>Hallo, wir sind Poornima &amp; Devaji</h2>'), 'German about');
+    $assert(substr_count(explode('<section id="services"', $de)[0], '<p>') >= 3, 'about paragraphs');
+});
+
 $test('each domain renders its region: .de European work, .in Indian + everywhere, .com all', function () use ($page, $assert) {
     // Seed: cuisine cards and reels are Europe, brand cards (Accor, ...) everywhere.
     // Only the crawlable copy: the embedded JSON holds everything on purpose

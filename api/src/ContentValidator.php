@@ -47,6 +47,10 @@ final class ContentValidator
             'heroHeading' => ['type' => 'text', 'required' => true, 'max' => 300],
             'heroSubheading' => ['type' => 'text', 'required' => true, 'max' => 600],
             'heroImageUrl' => ['type' => 'ref'],
+            // About us: who is behind Jeebhar. Body paragraphs are separated by a blank line.
+            'aboutTitle' => ['type' => 'text', 'max' => 120],
+            'aboutBody' => ['type' => 'text', 'max' => 2000],
+            'aboutImageUrl' => ['type' => 'ref', 'default' => '/brand/about-us.webp'],
             // Search engines: the page <title> and meta description, per language.
             'seoTitle' => ['type' => 'text', 'max' => 70],
             'seoDescription' => ['type' => 'text', 'max' => 170],

@@ -50,6 +50,9 @@ export type SingleFields = Pick<
   | 'heroHeading'
   | 'heroSubheading'
   | 'heroImageUrl'
+  | 'aboutTitle'
+  | 'aboutBody'
+  | 'aboutImageUrl'
   | 'seoTitle'
   | 'seoDescription'
   | 'mediaKitUrl'
@@ -154,6 +157,9 @@ const singlesOf = (content: SiteContentDocument): SingleFields => ({
   heroHeading: content.heroHeading,
   heroSubheading: content.heroSubheading,
   heroImageUrl: content.heroImageUrl ?? '',
+  aboutTitle: content.aboutTitle ?? emptyText(),
+  aboutBody: content.aboutBody ?? emptyText(),
+  aboutImageUrl: content.aboutImageUrl ?? '',
   seoTitle: content.seoTitle ?? emptyText(),
   seoDescription: content.seoDescription ?? emptyText(),
   mediaKitUrl: content.mediaKitUrl,

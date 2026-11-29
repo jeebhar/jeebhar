@@ -21,7 +21,15 @@ describe('Header', () => {
       within(nav)
         .getAllByRole('link')
         .map((link) => link.textContent)
-    ).toEqual(['Home', 'Our Services', 'Our Work', 'Our Reels', 'Contact Us', 'Media Kit']);
+    ).toEqual([
+      'Home',
+      'About us',
+      'Our Services',
+      'Our Work',
+      'Our Reels',
+      'Contact Us',
+      'Media Kit',
+    ]);
   });
 
   it('opens the media kit in a new tab', () => {

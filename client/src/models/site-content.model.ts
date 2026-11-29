@@ -81,6 +81,10 @@ export interface SiteContent {
   heroSubheading: string;
   /** Banner behind the hero text. Same image in both languages. */
   heroImageUrl: string;
+  /** About us: who is behind Jeebhar. Paragraphs separated by a blank line. */
+  aboutTitle: string;
+  aboutBody: string;
+  aboutImageUrl: string;
   mediaKitUrl: string;
   services: ServiceItem[];
   work: WorkItem[];
@@ -107,6 +111,9 @@ export interface SiteContentDocument {
   heroHeading: LocalizedText;
   heroSubheading: LocalizedText;
   heroImageUrl: string;
+  aboutTitle: LocalizedText;
+  aboutBody: LocalizedText;
+  aboutImageUrl: string;
   /** Search engines: page title and meta description. Not shown on the page. */
   seoTitle: LocalizedText;
   seoDescription: LocalizedText;

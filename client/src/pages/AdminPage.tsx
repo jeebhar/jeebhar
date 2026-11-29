@@ -185,6 +185,30 @@ export const AdminPage = ({ content, onSaved, onExit }: AdminPageProps) => {
           </fieldset>
 
           <fieldset className="grid gap-4 rounded-2xl border border-white/10 bg-brand-800/30 p-5">
+            <legend className="px-2 text-lg font-semibold text-white">About us</legend>
+            <LocalizedTextField
+              label="Title"
+              value={singles.aboutTitle}
+              onChange={(aboutTitle) => updateSingles({ aboutTitle })}
+            />
+            <LocalizedTextField
+              label="Text (a blank line starts a new paragraph)"
+              rows={8}
+              value={singles.aboutBody}
+              onChange={(aboutBody) => updateSingles({ aboutBody })}
+            />
+            <UploadField
+              accept="image"
+              label="Photo of you"
+              value={singles.aboutImageUrl}
+              placeholder="/brand/about-us.webp"
+              onChange={(aboutImageUrl) => updateSingles({ aboutImageUrl })}
+              upload={upload}
+              hint="Portrait (4:5), about 960 × 1200. Shown next to the text."
+            />
+          </fieldset>
+
+          <fieldset className="grid gap-4 rounded-2xl border border-white/10 bg-brand-800/30 p-5">
             <legend className="px-2 text-lg font-semibold text-white">
               Search engines (Google)
             </legend>

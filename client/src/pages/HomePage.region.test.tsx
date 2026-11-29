@@ -14,6 +14,9 @@ const content: SiteContent = {
   heroHeading: 'Heading',
   heroSubheading: 'Sub',
   heroImageUrl: '',
+  aboutTitle: 'About us title',
+  aboutBody: 'First paragraph.\n\nSecond paragraph.',
+  aboutImageUrl: '',
   mediaKitUrl: '/brand/media-kit.pdf',
   services: [],
   work: [

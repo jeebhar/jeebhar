@@ -13,6 +13,7 @@
 const en = {
   // Navigation
   'nav.home': 'Home',
+  'nav.about': 'About us',
   'nav.services': 'Our Services',
   'nav.work': 'Our Work',
   'nav.reels': 'Our Reels',
@@ -38,6 +39,8 @@ const en = {
   'hero.mediaKit': 'View media kit',
 
   // Sections
+  'about.eyebrow': 'About us',
+  'about.cta': 'Say hi',
   'services.title': 'Our Services',
   'services.description': 'Four ways we grow your brand — tap any card to read the detail.',
   'experience.title': 'Our Experience',
@@ -101,6 +104,7 @@ export type Messages = Record<MessageKey, string>;
 
 const de: Messages = {
   'nav.home': 'Start',
+  'nav.about': 'Über uns',
   'nav.services': 'Leistungen',
   'nav.work': 'Unsere Arbeit',
   'nav.reels': 'Unsere Reels',
@@ -121,6 +125,8 @@ const de: Messages = {
   'region.empty': 'Aus {region} gibt es hier noch nichts.',
   'region.showAll': 'Alle Regionen zeigen',
 
+  'about.eyebrow': 'Über uns',
+  'about.cta': 'Hallo sagen',
   'hero.cta': 'Lassen Sie uns Ihre Marke stärken',
   'hero.mediaKit': 'Media Kit ansehen',
 

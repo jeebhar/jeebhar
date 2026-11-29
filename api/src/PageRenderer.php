@@ -28,12 +28,12 @@ final class PageRenderer
     /** Section headings for the snapshot, per language. */
     private const LABELS = [
         'en' => [
-            'services' => 'Our Services', 'experience' => 'Our Experience', 'work' => 'Our Work',
+            'about' => 'About us', 'services' => 'Our Services', 'experience' => 'Our Experience', 'work' => 'Our Work',
             'reels' => 'Our Reels', 'travel' => 'Travel Reels', 'contact' => 'Contact Us',
             'mediaKit' => 'Media Kit', 'follow' => 'Follow us',
         ],
         'de' => [
-            'services' => 'Unsere Leistungen', 'experience' => 'Unsere Erfahrung', 'work' => 'Unsere Arbeit',
+            'about' => 'Über uns', 'services' => 'Unsere Leistungen', 'experience' => 'Unsere Erfahrung', 'work' => 'Unsere Arbeit',
             'reels' => 'Unsere Reels', 'travel' => 'Reise-Reels', 'contact' => 'Kontakt',
             'mediaKit' => 'Media Kit', 'follow' => 'Folgen Sie uns',
         ],
@@ -331,6 +331,17 @@ final class PageRenderer
         $mediaKit = (string) ($content['mediaKitUrl'] ?? '');
         if ($mediaKit !== '') {
             $out[] = '<p><a href="' . self::e($mediaKit) . '">' . self::e($l['mediaKit']) . '</a></p>';
+        }
+
+        $aboutTitle = self::pick($content['aboutTitle'] ?? null, $lang);
+        $aboutBody = self::pick($content['aboutBody'] ?? null, $lang);
+        if ($aboutTitle !== '' || $aboutBody !== '') {
+            $aboutImage = (string) ($content['aboutImageUrl'] ?? '');
+            $paragraphs = array_filter(array_map('trim', preg_split('/\n\s*\n/', $aboutBody) ?: []));
+            $out[] = '<section id="about"><h2>' . self::e($aboutTitle !== '' ? $aboutTitle : $l['about']) . '</h2>'
+                . ($aboutImage !== '' ? '<img src="' . self::e($aboutImage) . '" alt="' . self::e($aboutTitle) . '" loading="lazy" width="480" height="600" />' : '')
+                . implode('', array_map(static fn (string $p): string => '<p>' . self::e($p) . '</p>', $paragraphs))
+                . '</section>';
         }
 
         $out[] = self::section('services', $l['services'], array_map(

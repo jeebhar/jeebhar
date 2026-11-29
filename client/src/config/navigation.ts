@@ -19,6 +19,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
   // but are not separate menu items, to keep the menu short on phones.
   // The Media Kit button and the EN | DE toggle follow these in the header.
   { id: 'home', labelKey: 'nav.home' },
+  { id: 'about', labelKey: 'nav.about' },
   { id: 'services', labelKey: 'nav.services' },
   { id: 'work', labelKey: 'nav.work' },
   { id: 'reels', labelKey: 'nav.reels' },

@@ -13,6 +13,15 @@
     "de": "Wir erstellen Food-, Reise- und Lifestyle-Content, UGC und Kampagnen, die Ihre Marke bei indischen und internationalen Expats in Deutschland, ganz Europa und Indien sichtbar machen."
   },
   "heroImageUrl": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=2000&q=80",
+  "aboutTitle": {
+    "en": "Hi, we're Poornima & Devaji",
+    "de": "Hallo, wir sind Poornima & Devaji"
+  },
+  "aboutBody": {
+    "en": "Two Indians finding our own way of life in Germany and across Europe. We came here as students, made Germany our home, and today we both work full-time in IT.\n\nAlongside our jobs we have built Jeebhar into a successful social media business. We eat, travel and explore jee bhar ke (to our heart's content) and share it honestly with a community of expats who live just like us.\n\nThat is what we bring to your brand: real stories, told by people your audience already follows and trusts.",
+    "de": "Zwei Inder, die in Deutschland und Europa ihren eigenen Weg gehen. Wir kamen als Studierende hierher, haben Deutschland zu unserem Zuhause gemacht und arbeiten heute beide in Vollzeit in der IT.\n\nNeben unseren Jobs haben wir Jeebhar zu einem erfolgreichen Social-Media-Business aufgebaut. Wir essen, reisen und entdecken jee bhar ke (nach Herzenslust) und teilen das ehrlich mit einer Community von Expats, die genauso leben wie wir.\n\nGenau das bringen wir für Ihre Marke mit: echte Geschichten, erzählt von Menschen, denen Ihre Zielgruppe schon folgt und vertraut."
+  },
+  "aboutImageUrl": "/brand/about-us.webp",
   "seoTitle": {
     "en": "Jeebhar | Social Media Marketing & UGC to Reach Expats in Europe",
     "de": "Jeebhar | Social-Media-Marketing & UGC für Expats in Europa"
