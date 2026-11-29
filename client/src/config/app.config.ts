@@ -43,7 +43,7 @@ export const appConfig = {
 
   brand: {
     name: 'Jeebhar',
-    tagline: 'Social media marketing for restaurants and food brands',
+    tagline: 'Social media marketing that makes brands visible to expats',
 
     /**
      * Fallback for the media kit link.

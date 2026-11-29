@@ -34,19 +34,19 @@ const en = {
   'region.showAll': 'Show all regions',
 
   // Hero
-  'hero.cta': 'Let’s reimagine your business',
+  'hero.cta': 'Let’s grow your brand',
   'hero.mediaKit': 'View media kit',
 
   // Sections
   'services.title': 'Our Services',
-  'services.description': 'Four ways we grow restaurant brands — tap any card to read the detail.',
+  'services.description': 'Four ways we grow your brand — tap any card to read the detail.',
   'experience.title': 'Our Experience',
-  'experience.description': 'A snapshot of what we have delivered for restaurant and food brands.',
+  'experience.description': 'Our reach at a glance, straight from our media kit.',
   'work.title': 'Our Work',
   'work.description': 'Brands we partner with, and the cuisines we shoot, style and campaign for.',
   'work.empty': 'Case studies are on their way.',
   'reels.title': 'Our Reels',
-  'reels.description': 'Food vlogs and restaurant ad creatives that earned the scroll-stop.',
+  'reels.description': 'Food vlogs and brand creatives that earned the scroll-stop.',
   'reels.badge': 'Food & ads',
   'reels.empty': 'Reels are coming soon.',
   'reels.watch': 'Watch on Instagram',
@@ -62,7 +62,7 @@ const en = {
 
   // Contact
   'contact.title': 'Contact Us',
-  'contact.description': 'Tell us about your restaurant and what you want to achieve.',
+  'contact.description': 'Tell us about your brand and what you want to achieve.',
   'contact.name': 'Name',
   'contact.email': 'Email',
   'contact.phone': 'Phone number with country code',
@@ -82,7 +82,7 @@ const en = {
   'contact.error.body': 'Please write a message of at least 10 characters.',
 
   // Footer
-  'footer.tagline': 'Social media marketing for restaurants and food brands',
+  'footer.tagline': 'Social media marketing that makes brands visible to expats',
   'footer.contact': 'Contact',
   'footer.follow': 'Follow',
   'footer.rights': '© {year} {brand}. All rights reserved.',
@@ -93,7 +93,7 @@ const en = {
   'page.retry': 'Try again',
 
   // Document
-  'meta.title': 'Jeebhar — Social media marketing for restaurants and food brands',
+  'meta.title': 'Jeebhar — Social media marketing & UGC to reach expats in Europe',
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -121,20 +121,20 @@ const de: Messages = {
   'region.empty': 'Aus {region} gibt es hier noch nichts.',
   'region.showAll': 'Alle Regionen zeigen',
 
-  'hero.cta': 'Lassen Sie uns Ihr Business neu denken',
+  'hero.cta': 'Lassen Sie uns Ihre Marke stärken',
   'hero.mediaKit': 'Media Kit ansehen',
 
   'services.title': 'Unsere Leistungen',
   'services.description':
-    'Vier Wege, wie wir Restaurantmarken wachsen lassen — tippen Sie auf eine Karte für Details.',
+    'Vier Wege, wie wir Ihre Marke wachsen lassen — tippen Sie auf eine Karte für Details.',
   'experience.title': 'Unsere Erfahrung',
-  'experience.description': 'Ein Überblick über unsere Ergebnisse für Restaurants und Food-Marken.',
+  'experience.description': 'Unsere Reichweite auf einen Blick, direkt aus unserem Media Kit.',
   'work.title': 'Unsere Arbeit',
   'work.description':
     'Marken, mit denen wir zusammenarbeiten, und die Küchen, die wir fotografieren, stylen und bewerben.',
   'work.empty': 'Referenzen folgen in Kürze.',
   'reels.title': 'Unsere Reels',
-  'reels.description': 'Food-Vlogs und Restaurant-Werbung, bei denen man nicht weiterscrollt.',
+  'reels.description': 'Food-Vlogs und Marken-Creatives, bei denen man nicht weiterscrollt.',
   'reels.badge': 'Food & Werbung',
   'reels.empty': 'Reels folgen in Kürze.',
   'reels.watch': 'Auf Instagram ansehen',
@@ -149,7 +149,7 @@ const de: Messages = {
   'section.failed': '{label} konnte nicht angezeigt werden.',
 
   'contact.title': 'Kontakt',
-  'contact.description': 'Erzählen Sie uns von Ihrem Restaurant und Ihren Zielen.',
+  'contact.description': 'Erzählen Sie uns von Ihrer Marke und Ihren Zielen.',
   'contact.name': 'Name',
   'contact.email': 'E-Mail',
   'contact.phone': 'Telefonnummer',
@@ -168,7 +168,7 @@ const de: Messages = {
   'contact.error.subject': 'Bitte geben Sie einen Betreff mit mindestens 3 Zeichen ein.',
   'contact.error.body': 'Bitte schreiben Sie eine Nachricht mit mindestens 10 Zeichen.',
 
-  'footer.tagline': 'Social-Media-Marketing für Restaurants und Food-Marken',
+  'footer.tagline': 'Social-Media-Marketing, das Marken bei Expats sichtbar macht',
   'footer.contact': 'Kontakt',
   'footer.follow': 'Folgen',
   'footer.rights': '© {year} {brand}. Alle Rechte vorbehalten.',
@@ -177,7 +177,7 @@ const de: Messages = {
   'page.loadFailed': 'Die Seite konnte nicht geladen werden',
   'page.retry': 'Erneut versuchen',
 
-  'meta.title': 'Jeebhar — Social-Media-Marketing für Restaurants und Food-Marken',
+  'meta.title': 'Jeebhar — Social-Media-Marketing & UGC für Expats in Europa',
 };
 
 export const MESSAGES = { en, de } as const satisfies Record<string, Messages>;

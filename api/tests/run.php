@@ -112,7 +112,7 @@ $page = static fn (string $host, string $path = '/') =>
 $test('jeebhar.de is served in German with the German title', function () use ($page, $assert) {
     $html = $page('www.jeebhar.de')['html'];
     $assert(str_contains($html, '<html lang="de">'), 'lang not de');
-    $assert(str_contains($html, '<title>Jeebhar | Social-Media-Agentur'), 'German title missing');
+    $assert(str_contains($html, '<title>Jeebhar | Social-Media-Marketing &amp; UGC für Expats'), 'German title missing');
     $assert(str_contains($html, '<h2>Unsere Leistungen</h2>'), 'German snapshot missing');
 });
 
