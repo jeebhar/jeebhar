@@ -74,6 +74,17 @@ export interface ContactDetails {
   tiktokUrl: string;
 }
 
+/** Who runs the site, for the Impressum and privacy policy (one language). */
+export interface LegalDetails {
+  businessName: string;
+  ownerName: string;
+  street: string;
+  postalCode: string;
+  city: string;
+  country: string;
+  vatId: string;
+}
+
 export interface SiteContent {
   brandName: string;
   heroEyebrow: string;
@@ -94,6 +105,7 @@ export interface SiteContent {
   travelReels: ReelItem[];
   mediaKitMetrics: MediaMetric[];
   contact: ContactDetails;
+  legal?: LegalDetails;
 }
 
 // ---------------------------------------------------------------------------
@@ -124,6 +136,7 @@ export interface SiteContentDocument {
   travelReels: ReelDoc[];
   mediaKitMetrics: MetricDoc[];
   contact: ContactDetails;
+  legal: Localized<LegalDetails, 'country'>;
 }
 
 export const emptyText = (): LocalizedText => ({ en: '', de: '' });

@@ -89,6 +89,18 @@ const REEL_FIELDS: ReadonlyArray<FieldDescriptor<ReelDoc>> = [
   REGION_FIELD,
 ];
 
+const LEGAL_FIELDS: ReadonlyArray<{
+  key: 'businessName' | 'ownerName' | 'street' | 'postalCode' | 'city' | 'vatId';
+  label: string;
+}> = [
+  { key: 'businessName', label: 'Business name' },
+  { key: 'ownerName', label: 'Owner (first and last name)' },
+  { key: 'street', label: 'Street and number' },
+  { key: 'postalCode', label: 'Postal code' },
+  { key: 'city', label: 'City' },
+  { key: 'vatId', label: 'VAT ID (USt-IdNr.)' },
+];
+
 const CONTACT_FIELDS: ReadonlyArray<{ key: keyof ContactDetails; label: string }> = [
   { key: 'address', label: 'Address' },
   { key: 'email', label: 'Email' },
@@ -206,6 +218,33 @@ export const AdminPage = ({ content, onSaved, onExit }: AdminPageProps) => {
               upload={upload}
               hint="Portrait (4:5), about 960 × 1200. Shown next to the text."
             />
+          </fieldset>
+
+          <fieldset className="grid gap-4 rounded-2xl border border-white/10 bg-brand-800/30 p-5 md:grid-cols-2">
+            <legend className="px-2 text-lg font-semibold text-white">
+              Legal details (Impressum &amp; privacy policy)
+            </legend>
+            <p className="text-sm text-brand-200 md:col-span-2">
+              Required by German law (&sect; 5 DDG). Use the owner&rsquo;s full name and a postal
+              address where letters can be delivered. Email and phone come from the contact details.
+            </p>
+            {LEGAL_FIELDS.map((field) => (
+              <TextField
+                key={field.key}
+                label={field.label}
+                value={singles.legal[field.key]}
+                onChange={(value) =>
+                  updateSingles({ legal: { ...singles.legal, [field.key]: value } })
+                }
+              />
+            ))}
+            <div className="md:col-span-2">
+              <LocalizedTextField
+                label="Country"
+                value={singles.legal.country}
+                onChange={(country) => updateSingles({ legal: { ...singles.legal, country } })}
+              />
+            </div>
           </fieldset>
 
           <fieldset className="grid gap-4 rounded-2xl border border-white/10 bg-brand-800/30 p-5">

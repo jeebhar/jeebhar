@@ -482,5 +482,17 @@
     "youtubeUrl": "https://www.youtube.com/@jeebhar/",
     "instagramUrl": "https://www.instagram.com/jeebhar/",
     "tiktokUrl": "https://www.tiktok.com/@jeebhar"
+  },
+  "legal": {
+    "businessName": "Jeebhar",
+    "ownerName": "Devaji Patil",
+    "street": "Pirazzistraße 41",
+    "postalCode": "63067",
+    "city": "Offenbach am Main",
+    "country": {
+      "en": "Germany",
+      "de": "Deutschland"
+    },
+    "vatId": "DE457260292"
   }
 }
