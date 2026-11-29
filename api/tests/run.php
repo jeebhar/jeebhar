@@ -226,5 +226,22 @@ $test('/impressum and /datenschutz are served (200, noindex) with the text in th
     $assert(str_contains($page('jeebhar.com', '/datenschutz/')['html'], 'Privacy policy'), 'English on .com, trailing slash');
 });
 
+$test('content saved before a release gets new fields from the seed, saved fields win', function () use ($assert) {
+    $dir = sys_get_temp_dir() . '/jeebhar-repo-' . bin2hex(random_bytes(4));
+    mkdir($dir);
+    $seedFile = __DIR__ . '/../seed/default-content.json';
+    $old = json_decode((string) file_get_contents($seedFile), true);
+    unset($old['legal']);
+    $old['brandName'] = 'Saved brand';
+    $old['aboutTitle'] = ['en' => '', 'de' => ''];
+    file_put_contents("$dir/content.json", json_encode($old));
+    $content = (new Jeebhar\ContentRepository($dir, $seedFile))->get();
+    unlink("$dir/content.json");
+    rmdir($dir);
+    $assert($content['legal']['vatId'] === 'DE457260292', 'missing block not filled from seed');
+    $assert($content['brandName'] === 'Saved brand', 'saved value overwritten');
+    $assert($content['aboutTitle']['en'] === '', 'saved empty value overwritten');
+});
+
 echo $failures === 0 ? "All API tests passed.\n" : "$failures test(s) failed.\n";
 exit($failures === 0 ? 0 : 1);
