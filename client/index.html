@@ -34,13 +34,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/brand/og-image.png" />
 
-    <!-- Self-host or preconnect the webfont; preconnect keeps the first paint fast. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Inter is bundled with the site (src/main.tsx): no request to Google Fonts (GDPR). -->
 
     <!-- The logo is above the fold; fetch it with the document. -->
     <link rel="preload" as="image" href="/brand/jeebhar-logo-light.png" />
