@@ -24,12 +24,23 @@ final class ContentRepository
         $this->seedFile = $seedFile;
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * The saved content, or the seed before the first save.
+     *
+     * A field added in a release after the last save (e.g. `legal`) is missing
+     * from the saved file; it is taken from the seed, so the new section shows
+     * its default text instead of being blank. Fields that are present, even
+     * if empty, are never touched: what the editor saved wins.
+     *
+     * @return array<string, mixed>
+     */
     public function get(): array
     {
-        $source = is_file($this->file) ? $this->file : $this->seedFile;
-        $data = json_decode((string) @file_get_contents($source), true);
-        return (new ContentValidator())->complete(is_array($data) ? $data : []);
+        $seed = json_decode((string) @file_get_contents($this->seedFile), true);
+        $seed = is_array($seed) ? $seed : [];
+        $saved = is_file($this->file) ? json_decode((string) @file_get_contents($this->file), true) : null;
+        $data = is_array($saved) ? $saved + $seed : $seed;
+        return (new ContentValidator())->complete($data);
     }
 
     /**

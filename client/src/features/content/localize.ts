@@ -57,4 +57,5 @@ export const localizeContent = (doc: SiteContentDocument, language: Language): S
     label: pick(metric.label, language),
   })),
   contact: doc.contact,
+  legal: doc.legal ? { ...doc.legal, country: pick(doc.legal.country, language) } : undefined,
 });

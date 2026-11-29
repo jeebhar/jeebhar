@@ -4,7 +4,9 @@ import { useI18n } from '../../i18n';
 
 /**
  * VIEW — site footer, centred: logo and tagline, contact details, social
- * icons, copyright. Social icons for unset profiles are left out.
+ * icons, copyright and the legal links (Impressum, privacy policy; German law
+ * wants them reachable from every page). Social icons for unset profiles are
+ * left out.
  */
 
 interface FooterProps {
@@ -50,9 +52,17 @@ export const Footer = ({ brandName, contact }: FooterProps) => {
       </div>
 
       <div className="border-t border-white/10 px-4 py-5">
-        <p className="mx-auto max-w-6xl text-center text-xs text-brand-200">
-          {t('footer.rights', { year: new Date().getFullYear(), brand: brandName })}
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 text-center text-xs text-brand-200 sm:flex-row sm:justify-center sm:gap-6">
+          <p>{t('footer.rights', { year: new Date().getFullYear(), brand: brandName })}</p>
+          <nav aria-label={t('footer.legal')} className="flex gap-4">
+            <a href="/impressum" className="hover:text-white">
+              {t('footer.imprint')}
+            </a>
+            <a href="/datenschutz" className="hover:text-white">
+              {t('footer.privacy')}
+            </a>
+          </nav>
+        </div>
       </div>
     </footer>
   );

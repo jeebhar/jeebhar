@@ -57,6 +57,7 @@ export type SingleFields = Pick<
   | 'seoDescription'
   | 'mediaKitUrl'
   | 'contact'
+  | 'legal'
 >;
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
@@ -151,6 +152,16 @@ const isPublishableWork = (item: WorkDoc): boolean => has(item.title.en) && has(
 /** A reel is publishable once it has a title and a link; the cover is optional. */
 const isPublishableReel = (reel: ReelDoc): boolean => has(reel.title.en) && has(reel.instagramUrl);
 
+const emptyLegal = (): SiteContentDocument['legal'] => ({
+  businessName: '',
+  ownerName: '',
+  street: '',
+  postalCode: '',
+  city: '',
+  country: emptyText(),
+  vatId: '',
+});
+
 const singlesOf = (content: SiteContentDocument): SingleFields => ({
   brandName: content.brandName,
   heroEyebrow: content.heroEyebrow,
@@ -164,6 +175,7 @@ const singlesOf = (content: SiteContentDocument): SingleFields => ({
   seoDescription: content.seoDescription ?? emptyText(),
   mediaKitUrl: content.mediaKitUrl,
   contact: content.contact,
+  legal: content.legal ?? emptyLegal(),
 });
 
 export const useContentEditor = (content: SiteContentDocument): UseContentEditorResult => {

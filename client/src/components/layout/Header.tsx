@@ -33,16 +33,22 @@ export const Header = ({ mediaKitUrl, brandName }: HeaderProps) => {
     return () => query.removeEventListener('change', close);
   }, []);
 
+  // On the home page: scroll. On a subpage (Impressum, privacy policy) the
+  // section is not there: go to the home page at that section.
   const go = (id: string) => {
     setMenuOpen(false);
-    scrollToSection(id);
+    if (document.getElementById(id)) {
+      scrollToSection(id);
+    } else {
+      window.location.assign(`/#${id}`);
+    }
   };
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-950/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <a
-          href="#home"
+          href="/#home"
           onClick={(event) => {
             event.preventDefault();
             go('home');
@@ -57,7 +63,7 @@ export const Header = ({ mediaKitUrl, brandName }: HeaderProps) => {
           {NAV_SECTIONS.map((section) => (
             <a
               key={section.id}
-              href={`#${section.id}`}
+              href={`/#${section.id}`}
               aria-current={activeSection === section.id ? 'true' : undefined}
               onClick={(event) => {
                 event.preventDefault();
@@ -113,7 +119,7 @@ export const Header = ({ mediaKitUrl, brandName }: HeaderProps) => {
             {NAV_SECTIONS.map((section) => (
               <li key={section.id}>
                 <a
-                  href={`#${section.id}`}
+                  href={`/#${section.id}`}
                   aria-current={activeSection === section.id ? 'true' : undefined}
                   onClick={(event) => {
                     event.preventDefault();

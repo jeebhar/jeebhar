@@ -195,5 +195,53 @@ $test('robots.txt and sitemap.xml point at the requesting domain and list all ve
     $assert(substr_count($xml, 'xhtml:link') === 4, 'alternates');
 });
 
+$test('Impressum: § 5 DDG details from the content, VAT ID, VSBG, no OS platform', function () use ($seed, $assert) {
+    $content = (new ContentValidator())->complete($seed);
+    $de = Jeebhar\LegalPages::render('impressum', 'de', $content);
+    $assert($de !== null && $de['title'] === 'Impressum', 'title');
+    foreach (['Jeebhar', 'Inhaber: Devaji Patil', 'Pirazzistraße 41', '63067 Offenbach am Main', 'Deutschland', 'DE457260292', '§ 18 Abs. 2 MStV', 'Verbraucherschlichtungsstelle', 'mailto:'] as $needle) {
+        $assert(str_contains($de['html'], $needle), "missing: $needle");
+    }
+    $assert(!str_contains($de['html'], 'ec.europa.eu/consumers/odr'), 'OS platform link (abolished 2025)');
+    $en = Jeebhar\LegalPages::render('impressum', 'en', $content);
+    $assert(str_contains($en['html'], 'Germany') && str_contains($en['html'], 'legally binding'), 'English version');
+    $assert(Jeebhar\LegalPages::render('agb', 'de', $content) === null, 'unknown page');
+});
+
+$test('legal texts escape content values', function () use ($seed, $assert) {
+    $seed['legal']['ownerName'] = '<img src=x onerror=alert(1)>';
+    $html = Jeebhar\LegalPages::render('datenschutz', 'de', (new ContentValidator())->complete($seed))['html'];
+    $assert(!str_contains($html, '<img src=x'), 'not escaped');
+});
+
+$test('/impressum and /datenschutz are served (200, noindex) with the text in the page', function () use ($page, $assert) {
+    $impressum = $page('jeebhar.de', '/impressum');
+    $assert($impressum['status'] === 200, 'status');
+    $assert(str_contains($impressum['html'], '<title>Impressum – Jeebhar</title>'), 'title');
+    $assert(str_contains($impressum['html'], 'content="noindex, follow"'), 'noindex');
+    $assert(str_contains($impressum['html'], '<main class="legal-page"><h1>Impressum</h1>'), 'snapshot');
+    $assert(str_contains($impressum['html'], 'rel="canonical" href="https://jeebhar.de/impressum"'), 'canonical');
+    $privacy = $page('jeebhar.com', '/datenschutz?lang=de');
+    $assert(str_contains($privacy['html'], '<html lang="de">') && str_contains($privacy['html'], 'Datenschutzerklärung'), '?lang=de');
+    $assert(str_contains($page('jeebhar.com', '/datenschutz/')['html'], 'Privacy policy'), 'English on .com, trailing slash');
+});
+
+$test('content saved before a release gets new fields from the seed, saved fields win', function () use ($assert) {
+    $dir = sys_get_temp_dir() . '/jeebhar-repo-' . bin2hex(random_bytes(4));
+    mkdir($dir);
+    $seedFile = __DIR__ . '/../seed/default-content.json';
+    $old = json_decode((string) file_get_contents($seedFile), true);
+    unset($old['legal']);
+    $old['brandName'] = 'Saved brand';
+    $old['aboutTitle'] = ['en' => '', 'de' => ''];
+    file_put_contents("$dir/content.json", json_encode($old));
+    $content = (new Jeebhar\ContentRepository($dir, $seedFile))->get();
+    unlink("$dir/content.json");
+    rmdir($dir);
+    $assert($content['legal']['vatId'] === 'DE457260292', 'missing block not filled from seed');
+    $assert($content['brandName'] === 'Saved brand', 'saved value overwritten');
+    $assert($content['aboutTitle']['en'] === '', 'saved empty value overwritten');
+});
+
 echo $failures === 0 ? "All API tests passed.\n" : "$failures test(s) failed.\n";
 exit($failures === 0 ? 0 : 1);

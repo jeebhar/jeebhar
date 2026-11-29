@@ -41,6 +41,15 @@ const doc = {
   ],
   travelReels: [],
   mediaKitMetrics: [{ _id: 'm1', label: { en: 'Followers', de: 'Follower' }, value: '10K' }],
+  legal: {
+    businessName: 'Jeebhar',
+    ownerName: 'Devaji Patil',
+    street: 'Pirazzistraße 41',
+    postalCode: '63067',
+    city: 'Offenbach am Main',
+    country: { en: 'Germany', de: 'Deutschland' },
+    vatId: 'DE457260292',
+  },
   contact: {
     address: 'Frankfurt',
     email: 'hello@jeebhar.com',
@@ -65,6 +74,14 @@ describe('localizeContent', () => {
     const de = localizeContent(doc, 'de');
     expect(de.heroEyebrow).toBe('For restaurants');
     expect(de.services[0].shortDescription).toBe('Short');
+  });
+
+  it('localizes the country in the legal details and keeps the rest', () => {
+    expect(localizeContent(doc, 'de').legal).toMatchObject({
+      ownerName: 'Devaji Patil',
+      country: 'Deutschland',
+    });
+    expect(localizeContent(doc, 'en').legal?.country).toBe('Germany');
   });
 
   it('leaves language-neutral fields untouched', () => {

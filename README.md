@@ -106,17 +106,33 @@ engines and link previews need (`api/src/PageRenderer.php`):
 
 The title and description are edited under **Search engines (Google)** in `/#/admin`.
 
+## Legal pages (Impressum, Datenschutz)
+
+`/impressum` and `/datenschutz` are linked in the footer of every page. Their text is built in
+one place, `api/src/LegalPages.php`, from the **Legal details** and **Contact** fields in
+`/#/admin`: the server renders it into the page (status 200, `noindex`), and the app loads it in
+the visitor's language from `GET /api/legal`. German is binding; English is a translation.
+
+- Moving, a new phone number or a new VAT ID: change it in the editor; both pages follow.
+- **When the site starts doing something new with visitor data** (analytics, a newsletter,
+  embedded Instagram/YouTube players, another email provider), update the privacy text in
+  `LegalPages.php` in the same PR, and bump the `UPDATED` date.
+- The texts are a careful starting point, not legal advice: have them checked, and keep a
+  data processing agreement (AVV/DPA) with Bluehost.
+
 ```
 jeebhar/
 ├── jeebhar.config.example.json   template for THE config file
 ├── api/                          PHP 8.1+ API (no Composer, no database)
-│   ├── index.php                 front controller: one switch, five routes
+│   ├── index.php                 front controller: one switch, six routes
 │   ├── src/                      one class per responsibility
 │   │   ├── ContentValidator.php  content schema as data + validation
 │   │   ├── ContentRepository.php content.json, atomic writes, one-step undo
 │   │   ├── ContactService.php    validate → store → email
 │   │   ├── Mailer.php            SMTP (built in) or PHP mail()
 │   │   ├── UploadService.php     images / PDF / Word → /uploads
+│   │   ├── PageRenderer.php      server-rendered SEO head, snapshot, robots, sitemap
+│   │   ├── LegalPages.php        Impressum + privacy policy (DE binding, EN)
 │   │   └── RateLimiter.php, Request.php, Response.php, Config.php
 │   ├── seed/default-content.json first content, both languages
 │   └── tests/run.php             dependency-free tests
@@ -151,6 +167,7 @@ jeebhar/
 | ------ | -------------- | ----------- | ---------------------------------------- |
 | `GET`  | `/api/health`  | —           | liveness                                 |
 | `GET`  | `/api/content` | —           | site content, both languages             |
+| `GET`  | `/api/legal`   | —           | Impressum / privacy policy as HTML       |
 | `PUT`  | `/api/content` | admin token | replace site content                     |
 | `POST` | `/api/contact` | —           | enquiry → stored, then emailed (5/15min) |
 | `POST` | `/api/upload`  | admin token | image / PDF / Word upload                |

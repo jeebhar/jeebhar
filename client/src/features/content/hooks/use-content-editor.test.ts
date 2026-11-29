@@ -38,6 +38,15 @@ const content = (overrides: Partial<SiteContentDocument> = {}): SiteContentDocum
     { _id: 't1', title: L('Travel reel 01'), thumbnailUrl: '', instagramUrl: 'https://i/9' },
   ],
   mediaKitMetrics: [],
+  legal: {
+    businessName: 'Jeebhar',
+    ownerName: 'Devaji Patil',
+    street: 'Pirazzistraße 41',
+    postalCode: '63067',
+    city: 'Offenbach am Main',
+    country: { en: 'Germany', de: 'Deutschland' },
+    vatId: 'DE457260292',
+  },
   contact: {
     address: 'a',
     email: 'hello@jeebhar.com',

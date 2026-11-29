@@ -91,6 +91,12 @@ const en = {
   'footer.contact': 'Contact',
   'footer.follow': 'Follow',
   'footer.rights': '© {year} {brand}. All rights reserved.',
+  'footer.legal': 'Legal',
+  'footer.imprint': 'Legal notice',
+  'footer.privacy': 'Privacy policy',
+  'legal.loading': 'Loading…',
+  'legal.error': 'This page could not be loaded. Please try again later.',
+  'legal.back': 'Back to the home page',
 
   // Page states
   'page.loading': 'Loading…',
@@ -182,6 +188,13 @@ const de: Messages = {
   'footer.contact': 'Kontakt',
   'footer.follow': 'Folgen',
   'footer.rights': '© {year} {brand}. Alle Rechte vorbehalten.',
+  'footer.legal': 'Rechtliches',
+  'footer.imprint': 'Impressum',
+  'footer.privacy': 'Datenschutz',
+  'legal.loading': 'Wird geladen …',
+  'legal.error':
+    'Diese Seite konnte nicht geladen werden. Bitte versuchen Sie es später noch einmal.',
+  'legal.back': 'Zurück zur Startseite',
 
   'page.loading': 'Wird geladen…',
   'page.loadFailed': 'Die Seite konnte nicht geladen werden',

@@ -72,6 +72,16 @@ final class ContentValidator
                 'label' => ['type' => 'text', 'required' => true, 'max' => 120],
                 'value' => ['type' => 'string', 'required' => true, 'max' => 40],
             ]],
+            // Impressum / privacy policy: who runs the site (§ 5 DDG, Art. 13 DSGVO).
+            'legal' => ['type' => 'object', 'fields' => [
+                'businessName' => ['type' => 'string', 'max' => 120],
+                'ownerName' => ['type' => 'string', 'max' => 120],
+                'street' => ['type' => 'string', 'max' => 120],
+                'postalCode' => ['type' => 'string', 'max' => 12],
+                'city' => ['type' => 'string', 'max' => 80],
+                'country' => ['type' => 'text', 'max' => 60],
+                'vatId' => ['type' => 'string', 'max' => 20],
+            ]],
             'contact' => ['type' => 'object', 'fields' => [
                 'address' => ['type' => 'string', 'required' => true, 'max' => 300],
                 'email' => ['type' => 'email', 'required' => true],
