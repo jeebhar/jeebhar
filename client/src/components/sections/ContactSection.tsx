@@ -4,6 +4,7 @@ import { Alert, Button, Section, SocialLinks, Spinner, TextField } from '../ui';
 import { useContactForm } from '../../features/contact/hooks/use-contact-form';
 import type { ContactDetails } from '../../models/site-content.model';
 import { useI18n } from '../../i18n';
+import { appConfig } from '../../config/app.config';
 
 /**
  * VIEW — the enquiry form.
@@ -97,6 +98,17 @@ export const ContactSection = ({ contact }: ContactSectionProps) => {
         </form>
 
         <aside className="h-fit rounded-2xl border border-white/10 bg-brand-800/40 p-6">
+          <div className="mb-5 flex items-center gap-4">
+            <img
+              src={appConfig.brand.founderAvatar}
+              alt={t('contact.avatarAlt')}
+              width={64}
+              height={64}
+              loading="lazy"
+              className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-accent/70"
+            />
+            <p className="text-sm leading-snug text-brand-100">{t('contact.personal')}</p>
+          </div>
           <h3 className="text-lg font-semibold text-white">{t('contact.direct')}</h3>
           <address className="mt-4 grid gap-3 text-sm not-italic text-brand-100">
             <span>{contact.address}</span>

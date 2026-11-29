@@ -58,6 +58,9 @@ export const appConfig = {
      * Two artwork tones. The site is dark, so `light` (reversed) is the default;
      * `dark` exists for light surfaces, PDFs and print.
      */
+    /** Round photo of the founders in the contact card (cropped from the About photo). */
+    founderAvatar: '/brand/about-avatar.webp',
+
     logo: {
       light: {
         full: '/brand/jeebhar-logo-light.png',
