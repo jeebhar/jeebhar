@@ -1,3 +1,4 @@
+import { AboutSection } from '../components/sections/AboutSection';
 import { ContactSection } from '../components/sections/ContactSection';
 import { ErrorBoundary } from '../components/layout/ErrorBoundary';
 import { ExperienceSection } from '../components/sections/ExperienceSection';
@@ -82,6 +83,14 @@ export const HomePage = ({ content }: HomePageProps) => {
       </SectionBoundary>
       {/* The hero spans the full width; everything else sits in the page column. */}
       <div className="mx-auto max-w-6xl px-4">
+        <SectionBoundary labelKey="nav.about">
+          <AboutSection
+            title={content.aboutTitle ?? ''}
+            body={content.aboutBody ?? ''}
+            imageUrl={content.aboutImageUrl ?? ''}
+          />
+        </SectionBoundary>
+
         <SectionBoundary labelKey="services.title">
           <ServicesSection services={content.services ?? []} />
         </SectionBoundary>

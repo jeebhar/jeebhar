@@ -1,25 +1,34 @@
 {
   "brandName": "Jeebhar",
   "heroEyebrow": {
-    "en": "For restaurants and food brands",
-    "de": "Für Restaurants und Food-Marken"
+    "en": "Social media marketing for brands",
+    "de": "Social-Media-Marketing für Marken"
   },
   "heroHeading": {
-    "en": "Reimagine your restaurant's digital story and turn every scroll into footfall.",
-    "de": "Erfinden Sie die digitale Geschichte Ihres Restaurants neu – und machen Sie aus jedem Scroll einen Besuch."
+    "en": "Get your brand seen by the expat community across Europe.",
+    "de": "Machen Sie Ihre Marke in der Expat-Community Europas sichtbar."
   },
   "heroSubheading": {
-    "en": "Jeebhar helps restaurants and food brands build an unforgettable social presence through strategy, content and performance campaigns.",
-    "de": "Jeebhar hilft Restaurants und Food-Marken, mit Strategie, Content und Performance-Kampagnen eine unvergessliche Social-Media-Präsenz aufzubauen."
+    "en": "We create food, travel and lifestyle content, UGC and campaigns that put your brand in front of Indian and international expats in Germany, across Europe and in India.",
+    "de": "Wir erstellen Food-, Reise- und Lifestyle-Content, UGC und Kampagnen, die Ihre Marke bei indischen und internationalen Expats in Deutschland, ganz Europa und Indien sichtbar machen."
   },
   "heroImageUrl": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=2000&q=80",
+  "aboutTitle": {
+    "en": "Hi, we're Poornima & Devaji",
+    "de": "Hallo, wir sind Poornima & Devaji"
+  },
+  "aboutBody": {
+    "en": "Two Indians finding our own way of life in Germany and across Europe. We came here as students, made Germany our home, and today we both work full-time in IT.\n\nAlongside our jobs we have built Jeebhar into a successful social media business. We eat, travel and explore jee bhar ke (to our heart's content) and share it honestly with a community of expats who live just like us.\n\nThat is what we bring to your brand: real stories, told by people your audience already follows and trusts.",
+    "de": "Zwei Inder, die in Deutschland und Europa ihren eigenen Weg gehen. Wir kamen als Studierende hierher, haben Deutschland zu unserem Zuhause gemacht und arbeiten heute beide in Vollzeit in der IT.\n\nNeben unseren Jobs haben wir Jeebhar zu einem erfolgreichen Social-Media-Business aufgebaut. Wir essen, reisen und entdecken jee bhar ke (nach Herzenslust) und teilen das ehrlich mit einer Community von Expats, die genauso leben wie wir.\n\nGenau das bringen wir für Ihre Marke mit: echte Geschichten, erzählt von Menschen, denen Ihre Zielgruppe schon folgt und vertraut."
+  },
+  "aboutImageUrl": "/brand/about-us.webp",
   "seoTitle": {
-    "en": "Jeebhar | Social Media Marketing & UGC for Food and Travel Brands",
-    "de": "Jeebhar | Social-Media-Agentur & UGC für Food- und Reisemarken"
+    "en": "Jeebhar | Social Media Marketing & UGC to Reach Expats in Europe",
+    "de": "Jeebhar | Social-Media-Marketing & UGC für Expats in Europa"
   },
   "seoDescription": {
-    "en": "Food, travel and lifestyle creators based in Germany. Social media management, UGC, product marketing and ads for brands across Europe and India.",
-    "de": "Food-, Reise- und Lifestyle-Creator aus Deutschland: Social-Media-Management, UGC, Produktmarketing und Ads für Marken in Europa und Indien."
+    "en": "Indian food, travel and lifestyle creators in Germany. Social media, UGC, product marketing and ads that make your brand visible to expats in Europe and India.",
+    "de": "Indische Food-, Reise- und Lifestyle-Creator in Deutschland: Social Media, UGC, Produktmarketing und Ads, die Ihre Marke bei Expats in Europa und Indien sichtbar machen."
   },
   "mediaKitUrl": "/brand/media-kit.pdf",
   "services": [
@@ -31,7 +40,7 @@
       },
       "shortDescription": {
         "en": "Build a memorable identity customers trust.",
-        "de": "Eine unverwechselbare Identität, der Gäste vertrauen."
+        "de": "Eine unverwechselbare Identität, der Kunden vertrauen."
       },
       "longDescription": {
         "en": "We shape your brand voice, visual identity and communication strategy so every post, reel and campaign reinforces the same positioning.",
@@ -64,8 +73,8 @@
         "de": "Bilder und Geschichten, die überzeugen."
       },
       "longDescription": {
-        "en": "We produce scroll-stopping photo, video and copy crafted specifically for restaurants and the people who love eating at them.",
-        "de": "Wir produzieren Fotos, Videos und Texte, die zum Anhalten bringen – gemacht für Restaurants und die Menschen, die dort gerne essen."
+        "en": "We produce scroll-stopping photo, video and copy for your products, places and experiences, made for the expat audience that follows and trusts us.",
+        "de": "Wir produzieren Fotos, Videos und Texte für Ihre Produkte, Orte und Erlebnisse, die zum Anhalten bringen – gemacht für die Expat-Community, die uns folgt und vertraut."
       }
     },
     {

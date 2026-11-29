@@ -35,6 +35,9 @@ export const localizeContent = (doc: SiteContentDocument, language: Language): S
   heroHeading: pick(doc.heroHeading, language),
   heroSubheading: pick(doc.heroSubheading, language),
   heroImageUrl: doc.heroImageUrl ?? '',
+  aboutTitle: pick(doc.aboutTitle, language),
+  aboutBody: pick(doc.aboutBody, language),
+  aboutImageUrl: doc.aboutImageUrl ?? '',
   mediaKitUrl: doc.mediaKitUrl,
   services: (doc.services ?? []).map((service) => ({
     ...service,

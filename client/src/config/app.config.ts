@@ -43,7 +43,7 @@ export const appConfig = {
 
   brand: {
     name: 'Jeebhar',
-    tagline: 'Social media marketing for restaurants and food brands',
+    tagline: 'Social media marketing that makes brands visible to expats',
 
     /**
      * Fallback for the media kit link.
@@ -58,6 +58,9 @@ export const appConfig = {
      * Two artwork tones. The site is dark, so `light` (reversed) is the default;
      * `dark` exists for light surfaces, PDFs and print.
      */
+    /** Round photo of the founders in the contact card (cropped from the About photo). */
+    founderAvatar: '/brand/about-avatar.webp',
+
     logo: {
       light: {
         full: '/brand/jeebhar-logo-light.png',

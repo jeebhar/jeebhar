@@ -112,7 +112,7 @@ $page = static fn (string $host, string $path = '/') =>
 $test('jeebhar.de is served in German with the German title', function () use ($page, $assert) {
     $html = $page('www.jeebhar.de')['html'];
     $assert(str_contains($html, '<html lang="de">'), 'lang not de');
-    $assert(str_contains($html, '<title>Jeebhar | Social-Media-Agentur'), 'German title missing');
+    $assert(str_contains($html, '<title>Jeebhar | Social-Media-Marketing &amp; UGC für Expats'), 'German title missing');
     $assert(str_contains($html, '<h2>Unsere Leistungen</h2>'), 'German snapshot missing');
 });
 
@@ -161,6 +161,12 @@ $test('unknown paths are 404 and noindex', function () use ($page, $assert) {
     $assert($result['status'] === 404, 'status');
     $assert(str_contains($result['html'], 'name="robots" content="noindex"'), 'noindex');
     $assert($page('jeebhar.com', '/?utm_source=x')['status'] === 200, 'query string on home');
+});
+
+$test('the About section is in the crawlable copy, in the domain language', function () use ($page, $assert) {
+    $de = $page('jeebhar.de')['html'];
+    $assert(str_contains($de, '<section id="about"><h2>Hallo, wir sind Poornima &amp; Devaji</h2>'), 'German about');
+    $assert(substr_count(explode('<section id="services"', $de)[0], '<p>') >= 3, 'about paragraphs');
 });
 
 $test('each domain renders its region: .de European work, .in Indian + everywhere, .com all', function () use ($page, $assert) {
