@@ -18,6 +18,8 @@ export const useActiveSection = (sectionIds: readonly string[]): string => {
       .filter((element): element is HTMLElement => element !== null);
 
     if (elements.length === 0) {
+      // A subpage (Impressum, privacy policy): no section is active.
+      setActive('');
       return;
     }
 
