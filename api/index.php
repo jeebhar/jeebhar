@@ -23,6 +23,7 @@ use Jeebhar\ContactService;
 use Jeebhar\ContentRepository;
 use Jeebhar\ContentValidator;
 use Jeebhar\HttpError;
+use Jeebhar\LegalPages;
 use Jeebhar\Mailer;
 use Jeebhar\RateLimiter;
 use Jeebhar\Request;
@@ -59,6 +60,15 @@ try {
         case 'GET /content':
             $content = (new ContentRepository($config->dataDir(), __DIR__ . '/seed/default-content.json'))->get();
             Response::json(200, $content);
+
+        case 'GET /legal':
+            // Impressum or privacy policy, as HTML built from the content (see LegalPages).
+            $content = (new ContentRepository($config->dataDir(), __DIR__ . '/seed/default-content.json'))->get();
+            $page = LegalPages::render((string) ($_GET['page'] ?? ''), (string) ($_GET['lang'] ?? 'en'), $content);
+            if ($page === null) {
+                throw new HttpError(404, 'No such page.');
+            }
+            Response::json(200, $page);
 
         case 'PUT /content':
             $request->requireAdmin($config, $limiter);

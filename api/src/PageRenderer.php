@@ -91,13 +91,31 @@ final class PageRenderer
     public function render(string $template, array $content, string $requestHost, string $path): array
     {
         $site = $this->siteFor($requestHost);
-        $lang = $site['lang'];
+        $query = [];
+        parse_str((string) parse_url($path, PHP_URL_QUERY), $query);
         $path = '/' . ltrim((string) parse_url($path, PHP_URL_PATH), '/');
         $isHome = $path === '/' || $path === '/index.php';
         $base = 'https://' . $site['host'];
 
-        $head = $this->head($content, $site, $base, $isHome);
-        $body = $this->snapshot($content, $lang, $site['region'])
+        // /impressum and /datenschutz: the legal text instead of the home snapshot.
+        // ?lang=de|en picks the language (the English text links to the binding German one).
+        $slug = rtrim(substr($path, 1), '/');
+        $legal = null;
+        if (in_array($slug, LegalPages::SLUGS, true)) {
+            if (in_array($query['lang'] ?? null, ['de', 'en'], true)) {
+                $site['lang'] = (string) $query['lang'];
+            }
+            $legal = LegalPages::render($slug, $site['lang'], $content);
+        }
+        $lang = $site['lang'];
+
+        $head = $legal !== null
+            ? $this->legalHead($content, $legal['title'], $base . '/' . $slug)
+            : $this->head($content, $site, $base, $isHome);
+        $snapshot = $legal !== null
+            ? '<main class="legal-page">' . $legal['html'] . '</main>'
+            : $this->snapshot($content, $lang, $site['region']);
+        $body = $snapshot
             . '<script id="jeebhar-content" type="application/json">'
             . self::json($content)
             . '</script>';
@@ -113,7 +131,25 @@ final class PageRenderer
         $html = (string) preg_replace('#</head>#i', $head . "\n  </head>", $html, 1);
         $html = (string) preg_replace('#<div id="root">\s*</div>#i', '<div id="root">' . $body . '</div>', $html, 1);
 
-        return ['status' => $isHome ? 200 : 404, 'html' => $html];
+        return ['status' => ($isHome || $legal !== null) ? 200 : 404, 'html' => $html];
+    }
+
+    /**
+     * Head for a legal page: reachable and readable, but kept out of search
+     * results (noindex) so it never competes with the home page.
+     *
+     * @param array<string, mixed> $content
+     */
+    private function legalHead(array $content, string $title, string $canonical): string
+    {
+        $brand = (string) ($content['brandName'] ?? 'Jeebhar');
+        $tags = [
+            '<title>' . self::e($title . ' – ' . $brand) . '</title>',
+            '<meta name="description" content="' . self::e($title . ' – ' . $brand) . '" />',
+            '<meta name="robots" content="noindex, follow" />',
+            '<link rel="canonical" href="' . self::e($canonical) . '" />',
+        ];
+        return "\n    " . implode("\n    ", $tags);
     }
 
     /** robots.txt for the requesting domain, pointing at its own sitemap. */
