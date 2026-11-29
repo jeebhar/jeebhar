@@ -80,6 +80,23 @@ falls back to English when German is blank.
 
 ---
 
+## `GET /api/legal`
+
+The Impressum or the privacy policy, as HTML, built from the content's `legal` and `contact`
+blocks (`api/src/LegalPages.php`). The same text is rendered server-side at `/impressum` and
+`/datenschutz`.
+
+| Query  | Values                     | Default |
+| ------ | -------------------------- | ------- |
+| `page` | `impressum`, `datenschutz` | —       |
+| `lang` | `en`, `de`                 | `en`    |
+
+```json
+{ "ok": true, "data": { "title": "Impressum", "html": "<h1>Impressum</h1>…" } }
+```
+
+Unknown `page` → `404`. Every content value is HTML-escaped on the server.
+
 ## `PUT /api/content`
 
 **Requires the admin token.** Replaces the whole content document — send the full object, not a patch.
