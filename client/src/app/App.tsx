@@ -4,8 +4,11 @@ import { AdminPage } from '../pages/AdminPage';
 import { Footer } from '../components/layout/Footer';
 import { Header } from '../components/layout/Header';
 import { HomePage } from '../pages/HomePage';
+import { LegalPage } from '../features/legal/LegalPage';
+import { legalSlugFromPath } from '../features/legal/legal.api';
 import { PageError, PageLoading } from '../components/layout/PageState';
 import { resolveMediaKitUrl } from '../utils/content';
+import { scrollToHashSection } from '../utils/scroll';
 import { localizeContent } from '../features/content/localize';
 import { useHashRoute } from '../hooks/use-hash-route';
 import { useI18n } from '../i18n';
@@ -25,6 +28,8 @@ import type { SiteContentDocument } from '../models/site-content.model';
 export const App = () => {
   const { content, status, error, reload } = useSiteContent();
   const [route, navigate] = useHashRoute();
+  // /impressum and /datenschutz are real paths (the server renders them too).
+  const [legalSlug] = useState(() => legalSlugFromPath(window.location.pathname));
   const { language, t } = useI18n();
   const [current, setCurrent] = useState<SiteContentDocument | null>(null);
   const localized = useMemo(
@@ -39,6 +44,12 @@ export const App = () => {
       setCurrent(content);
     }
   }, [content]);
+
+  // Coming from a subpage to /#section: scroll there once the content is drawn.
+  const ready = current !== null;
+  useEffect(() => {
+    if (ready && !legalSlug) scrollToHashSection();
+  }, [ready, legalSlug]);
 
   if (status === 'loading' && !current) {
     return <PageLoading />;
@@ -65,7 +76,7 @@ export const App = () => {
         brandName={localized.brandName}
         mediaKitUrl={resolveMediaKitUrl(localized.mediaKitUrl)}
       />
-      <HomePage content={localized} />
+      {legalSlug ? <LegalPage slug={legalSlug} /> : <HomePage content={localized} />}
       <Footer brandName={localized.brandName} contact={localized.contact} />
     </>
   );

@@ -16,3 +16,15 @@ export const scrollToSection = (sectionId: string): void => {
     block: 'start',
   });
 };
+
+/**
+ * Arriving at `/#about` from a subpage: once the page has rendered, scroll to
+ * that section (the browser's own jump runs before React has drawn it).
+ */
+export const scrollToHashSection = (): void => {
+  const id = decodeURIComponent(window.location.hash.replace(/^#\/?/, ''));
+  if (!id || id === 'admin' || !/^[\w-]+$/.test(id)) {
+    return;
+  }
+  window.requestAnimationFrame(() => scrollToSection(id));
+};
