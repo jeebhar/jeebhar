@@ -99,11 +99,11 @@ describe('MediaCover', () => {
     expect(screen.getByRole('img')).toHaveAttribute('loading', 'lazy');
   });
 
-  it('marks a reel cover as a video: play badge over a softly blurred photo', () => {
+  it('marks a reel cover as a video with a play badge, and keeps the photo sharp', () => {
     render(<MediaCover src="/reels/a.jpg" title="Food reel 01" />);
 
     expect(screen.getByTestId('media-cover-play')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Food reel 01' }).className).toContain('blur-[2px]');
+    expect(screen.getByRole('img', { name: 'Food reel 01' }).className).not.toContain('blur');
   });
 
   it('keeps work photos sharp and without a play badge', () => {

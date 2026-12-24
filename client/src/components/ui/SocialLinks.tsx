@@ -28,7 +28,7 @@ const PLATFORMS: ReadonlyArray<{ key: keyof ContactDetails; icon: SimpleIcon }> 
 ];
 
 const SIZE = {
-  sm: { button: 'h-10 w-10', icon: 'h-[18px] w-[18px]' },
+  sm: { button: 'h-11 w-11', icon: 'h-[18px] w-[18px]' },
   md: { button: 'h-12 w-12', icon: 'h-5 w-5' },
 };
 

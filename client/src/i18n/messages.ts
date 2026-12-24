@@ -22,7 +22,7 @@ const en = {
   'nav.menu': 'Menu',
   'nav.close': 'Close',
   'nav.main': 'Main',
-  'nav.backToTop': '{brand} — back to top',
+  'nav.backToTop': '{brand}, back to top',
   'nav.skipToContent': 'Skip to content',
   'language.label': 'Language',
   'language.switchTo': 'Switch to {language}',
@@ -39,22 +39,21 @@ const en = {
   'hero.mediaKit': 'View media kit',
 
   // Sections
-  'about.eyebrow': 'About us',
   'about.cta': 'Say hi',
   'services.title': 'Our Services',
-  'services.description': 'Four ways we grow your brand — tap any card to read the detail.',
+  'services.description': 'How we can work together. Open one for the details.',
   'experience.title': 'Our Experience',
   'experience.description': 'Our reach at a glance, straight from our media kit.',
   'work.title': 'Our Work',
   'work.description': 'Brands we partner with, and the cuisines we shoot, style and campaign for.',
   'work.empty': 'Case studies are on their way.',
   'reels.title': 'Our Reels',
-  'reels.description': 'Food vlogs and brand creatives that earned the scroll-stop.',
+  'reels.description': 'Food vlogs and ads we made for brands and restaurants.',
   'reels.badge': 'Food & ads',
   'reels.empty': 'Reels are coming soon.',
   'reels.watch': 'Watch on Instagram',
   'travel.title': 'Travel Reels',
-  'travel.description': 'Destination and travel storytelling, shot and edited in house.',
+  'travel.description': 'Places we visited, filmed and edited ourselves.',
   'travel.badge': 'Travel',
   'travel.empty': 'Travel reels are coming soon.',
   'carousel.back': 'Scroll {label} backwards',
@@ -77,7 +76,7 @@ const en = {
   'contact.direct': 'Prefer to reach us directly?',
   'contact.personal': 'You talk to us, Poornima & Devaji, directly. No agency layers.',
   'contact.avatarAlt': 'Poornima and Devaji',
-  'contact.success': 'Thanks — your enquiry has been received. We will be in touch shortly.',
+  'contact.success': 'Thanks, your enquiry has been received. We will be in touch shortly.',
   'contact.fixFields': 'Please correct the highlighted fields.',
   'contact.failed': 'Unable to send your enquiry. Please try again.',
   'contact.error.name': 'Please enter your name.',
@@ -104,7 +103,7 @@ const en = {
   'page.retry': 'Try again',
 
   // Document
-  'meta.title': 'Jeebhar — Social media marketing & UGC to reach expats in Europe',
+  'meta.title': 'Jeebhar | Social media marketing & UGC to reach expats in Europe',
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -121,7 +120,7 @@ const de: Messages = {
   'nav.menu': 'Menü',
   'nav.close': 'Schließen',
   'nav.main': 'Hauptmenü',
-  'nav.backToTop': '{brand} — nach oben',
+  'nav.backToTop': '{brand}, nach oben',
   'nav.skipToContent': 'Zum Inhalt springen',
   'language.label': 'Sprache',
   'language.switchTo': 'Zu {language} wechseln',
@@ -133,14 +132,12 @@ const de: Messages = {
   'region.empty': 'Aus {region} gibt es hier noch nichts.',
   'region.showAll': 'Alle Regionen zeigen',
 
-  'about.eyebrow': 'Über uns',
   'about.cta': 'Hallo sagen',
   'hero.cta': 'Lassen Sie uns Ihre Marke stärken',
   'hero.mediaKit': 'Media Kit ansehen',
 
   'services.title': 'Unsere Leistungen',
-  'services.description':
-    'Vier Wege, wie wir Ihre Marke wachsen lassen — tippen Sie auf eine Karte für Details.',
+  'services.description': 'So können wir zusammenarbeiten. Öffnen Sie einen Punkt für Details.',
   'experience.title': 'Unsere Erfahrung',
   'experience.description': 'Unsere Reichweite auf einen Blick, direkt aus unserem Media Kit.',
   'work.title': 'Unsere Arbeit',
@@ -148,12 +145,12 @@ const de: Messages = {
     'Marken, mit denen wir zusammenarbeiten, und die Küchen, die wir fotografieren, stylen und bewerben.',
   'work.empty': 'Referenzen folgen in Kürze.',
   'reels.title': 'Unsere Reels',
-  'reels.description': 'Food-Vlogs und Marken-Creatives, bei denen man nicht weiterscrollt.',
+  'reels.description': 'Food-Vlogs und Werbung, die wir für Marken und Restaurants gemacht haben.',
   'reels.badge': 'Food & Werbung',
   'reels.empty': 'Reels folgen in Kürze.',
   'reels.watch': 'Auf Instagram ansehen',
   'travel.title': 'Reise-Reels',
-  'travel.description': 'Reise- und Destinations-Storytelling, selbst gedreht und geschnitten.',
+  'travel.description': 'Orte, die wir besucht, selbst gefilmt und geschnitten haben.',
   'travel.badge': 'Reisen',
   'travel.empty': 'Reise-Reels folgen in Kürze.',
   'carousel.back': '{label} zurückblättern',
@@ -175,7 +172,7 @@ const de: Messages = {
   'contact.direct': 'Lieber direkt Kontakt aufnehmen?',
   'contact.personal': 'Sie sprechen direkt mit uns, Poornima & Devaji. Ohne Umwege.',
   'contact.avatarAlt': 'Poornima und Devaji',
-  'contact.success': 'Danke — Ihre Anfrage ist eingegangen. Wir melden uns in Kürze.',
+  'contact.success': 'Danke, Ihre Anfrage ist eingegangen. Wir melden uns in Kürze.',
   'contact.fixFields': 'Bitte korrigieren Sie die markierten Felder.',
   'contact.failed': 'Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.',
   'contact.error.name': 'Bitte geben Sie Ihren Namen ein.',
@@ -200,7 +197,7 @@ const de: Messages = {
   'page.loadFailed': 'Die Seite konnte nicht geladen werden',
   'page.retry': 'Erneut versuchen',
 
-  'meta.title': 'Jeebhar — Social-Media-Marketing & UGC für Expats in Europa',
+  'meta.title': 'Jeebhar | Social-Media-Marketing & UGC für Expats in Europa',
 };
 
 export const MESSAGES = { en, de } as const satisfies Record<string, Messages>;

@@ -43,7 +43,7 @@ export const ReelsSection = ({
             <MediaCover src={reel.thumbnailUrl} title={reel.title} badge={badge} />
             <div className="p-5">
               <h3 className="text-lg font-semibold text-white">{reel.title}</h3>
-              <p className="mt-1 text-sm text-brand-cyan">{t('reels.watch')} &rarr;</p>
+              <p className="mt-1 text-sm text-brand-cyan">{t('reels.watch')}</p>
             </div>
           </Card>
         )}

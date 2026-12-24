@@ -68,6 +68,27 @@ describe('HomePage', () => {
     }
   });
 
+  it('sets the first three numbers large and still lists the others', () => {
+    const content = fullContent();
+    content.mediaKitMetrics = ['3M', '15K', '9.7K', '970'].map((value, index) => ({
+      _id: `m${index}`,
+      label: `Label ${index}`,
+      value,
+    }));
+    render(<HomePage content={content} />);
+
+    expect(screen.getByText('9.7K').className).toContain('text-7xl');
+    expect(screen.getByText('970').className).not.toContain('text-7xl');
+  });
+
+  it('links each travel reel to Instagram, in a new tab', () => {
+    render(<HomePage content={fullContent()} />);
+
+    const link = screen.getByRole('link', { name: /Travel reel 01/ });
+    expect(link).toHaveAttribute('href', 'https://i/9');
+    expect(link).toHaveAttribute('target', '_blank');
+  });
+
   it('renders from a legacy document that has no travelReels', () => {
     render(<HomePage content={legacyContent()} />);
 

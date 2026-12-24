@@ -54,11 +54,8 @@ export const AboutSection = ({ title, body, imageUrl }: AboutSectionProps) => {
         )}
 
         <div className="grid gap-5">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-cyan">
-            {t('about.eyebrow')}
-          </p>
           {title && (
-            <h2 className="text-3xl font-extrabold tracking-tight text-white md:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-white md:text-5xl">
               {title}
             </h2>
           )}

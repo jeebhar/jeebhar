@@ -2,11 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 
 /**
- * Moves a carousel forward on a timer, and knows when NOT to.
+ * Drives a slow, continuous movement, and knows when NOT to move.
  *
- * It holds still while the visitor is:
- *   - hovering over it, or has keyboard focus inside it
- *   - has just used the arrows or swiped (for `holdAfterInteractionMs`)
+ * `onFrame` runs on every animation frame with the time since the last one, so
+ * the speed is the same on every screen. It holds still while the visitor:
+ *   - has the mouse over it, or keyboard focus inside it
+ *   - has just used the arrows, swiped or scrolled (for `holdAfterInteractionMs`)
  *   - has pressed Pause
  *   - can't see it (scrolled away, or the browser tab is hidden)
  * and it starts paused for visitors who ask for reduced motion
@@ -17,9 +18,9 @@ import type { RefObject } from 'react';
  */
 
 interface Options {
-  /** Called on every tick, e.g. "go to the next card". */
-  onTick: () => void;
-  intervalMs?: number;
+  onFrame: (elapsedMs: number) => void;
+  /** False when there is nothing to move, e.g. everything already fits. */
+  enabled?: boolean;
   holdAfterInteractionMs?: number;
 }
 
@@ -27,9 +28,12 @@ interface AutoAdvance {
   /** True while the visitor has paused it with the button. */
   paused: boolean;
   togglePaused: () => void;
-  /** Call after any manual navigation so the timer doesn't jump right after. */
+  /** Call after any manual navigation so the movement doesn't fight it. */
   hold: () => void;
 }
+
+/** After a pause or a slow frame, continue gently instead of jumping ahead. */
+const MAX_FRAME_MS = 100;
 
 const prefersReducedMotion = (): boolean =>
   typeof window !== 'undefined' &&
@@ -38,7 +42,7 @@ const prefersReducedMotion = (): boolean =>
 
 export const useAutoAdvance = (
   containerRef: RefObject<HTMLElement>,
-  { onTick, intervalMs = 4000, holdAfterInteractionMs = 8000 }: Options
+  { onFrame, enabled = true, holdAfterInteractionMs = 3000 }: Options
 ): AutoAdvance => {
   const [paused, setPaused] = useState<boolean>(prefersReducedMotion);
   const holdUntil = useRef(0);
@@ -46,29 +50,43 @@ export const useAutoAdvance = (
   const focused = useRef(false);
   const visible = useRef(true);
 
-  // Keep the latest callback without restarting the timer on every render.
-  const tickRef = useRef(onTick);
-  tickRef.current = onTick;
+  // Keep the latest callback without restarting the loop on every render.
+  const frameRef = useRef(onFrame);
+  frameRef.current = onFrame;
 
   const hold = useCallback(() => {
     holdUntil.current = Date.now() + holdAfterInteractionMs;
   }, [holdAfterInteractionMs]);
 
-  const togglePaused = useCallback(() => setPaused((current) => !current), []);
+  const togglePaused = useCallback(() => {
+    holdUntil.current = 0; // Play means now
+    setPaused((current) => !current);
+  }, []);
 
-  // Hover, focus and touch on the carousel itself.
+  // Hover, focus and touch on the container itself.
   useEffect(() => {
     const element = containerRef.current;
     if (!element) return undefined;
 
     const listeners: Array<[string, EventListener]> = [
-      ['mouseenter', () => (hovering.current = true)],
-      ['mouseleave', () => (hovering.current = false)],
-      ['focusin', () => (focused.current = true)],
-      ['focusout', () => (focused.current = element.contains(document.activeElement))],
+      // A tap also "enters" but never leaves; touch is covered by hold() below.
+      [
+        'pointerenter',
+        (event) => {
+          if ((event as PointerEvent).pointerType !== 'touch') hovering.current = true;
+        },
+      ],
+      ['pointerleave', () => (hovering.current = false)],
+      // Keyboard focus only: a clicked link keeps focus and would hold it forever.
+      [
+        'focusin',
+        (event) => (focused.current = (event.target as HTMLElement).matches(':focus-visible')),
+      ],
+      ['focusout', () => (focused.current = false)],
       ['pointerdown', hold],
       ['wheel', hold],
       ['touchstart', hold],
+      ['touchmove', hold],
     ];
     listeners.forEach(([type, listener]) =>
       element.addEventListener(type, listener, { passive: true })
@@ -89,18 +107,24 @@ export const useAutoAdvance = (
   }, [containerRef]);
 
   useEffect(() => {
-    if (paused) return undefined;
-    const id = window.setInterval(() => {
+    if (paused || !enabled) return undefined;
+    let last: number | null = null;
+    let id = 0;
+    const frame = (now: number) => {
+      const elapsed = last === null ? 0 : Math.min(now - last, MAX_FRAME_MS);
+      last = now;
       const busy =
         hovering.current ||
         focused.current ||
         !visible.current ||
         document.hidden ||
         Date.now() < holdUntil.current;
-      if (!busy) tickRef.current();
-    }, intervalMs);
-    return () => window.clearInterval(id);
-  }, [paused, intervalMs]);
+      if (!busy && elapsed > 0) frameRef.current(elapsed);
+      id = window.requestAnimationFrame(frame);
+    };
+    id = window.requestAnimationFrame(frame);
+    return () => window.cancelAnimationFrame(id);
+  }, [paused, enabled]);
 
   return { paused, togglePaused, hold };
 };

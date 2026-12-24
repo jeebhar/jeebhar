@@ -7,3 +7,4 @@ package-lock.json
 client/public/brand
 dist-bluehost
 api/data
+.claude/skills

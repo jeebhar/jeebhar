@@ -29,24 +29,23 @@ export const Footer = ({ brandName, contact }: FooterProps) => {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-cyan">
-            {t('footer.contact')}
-          </h2>
-          <address className="mt-3 flex flex-col items-center gap-x-6 gap-y-2 text-sm not-italic text-brand-100 sm:flex-row sm:flex-wrap sm:justify-center">
-            <span>{contact.address}</span>
-            <a href={`mailto:${contact.email}`} className="hover:text-white">
+          <h2 className="text-lg font-bold text-white">{t('footer.contact')}</h2>
+          <address className="mt-1 flex flex-col items-center gap-x-6 text-sm not-italic text-brand-100 sm:flex-row sm:flex-wrap sm:justify-center">
+            <span className="inline-flex min-h-11 items-center">{contact.address}</span>
+            <a
+              href={`mailto:${contact.email}`}
+              className="inline-flex min-h-11 items-center hover:text-white"
+            >
               {contact.email}
             </a>
-            <a href={`tel:${tel}`} className="hover:text-white">
+            <a href={`tel:${tel}`} className="inline-flex min-h-11 items-center hover:text-white">
               {contact.phone}
             </a>
           </address>
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-cyan">
-            {t('footer.follow')}
-          </h2>
+          <h2 className="text-lg font-bold text-white">{t('footer.follow')}</h2>
           <SocialLinks contact={contact} className="mt-3 justify-center" />
         </div>
       </div>
@@ -55,10 +54,10 @@ export const Footer = ({ brandName, contact }: FooterProps) => {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 text-center text-xs text-brand-200 sm:flex-row sm:justify-center sm:gap-6">
           <p>{t('footer.rights', { year: new Date().getFullYear(), brand: brandName })}</p>
           <nav aria-label={t('footer.legal')} className="flex gap-4">
-            <a href="/impressum" className="hover:text-white">
+            <a href="/impressum" className="inline-flex min-h-11 items-center hover:text-white">
               {t('footer.imprint')}
             </a>
-            <a href="/datenschutz" className="hover:text-white">
+            <a href="/datenschutz" className="inline-flex min-h-11 items-center hover:text-white">
               {t('footer.privacy')}
             </a>
           </nav>

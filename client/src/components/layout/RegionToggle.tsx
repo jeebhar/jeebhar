@@ -34,8 +34,8 @@ export const RegionToggle = ({ className = '' }: { className?: string }) => {
             type="button"
             aria-pressed={active}
             onClick={() => setRegion(option)}
-            className={`rounded-md px-2.5 py-1 text-xs font-semibold tracking-wide transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-cyan ${
-              active ? 'bg-accent text-white' : 'text-brand-100 hover:bg-white/10'
+            className={`rounded-md min-h-10 min-w-10 px-2.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-cyan ${
+              active ? 'bg-brand-cyan text-brand-900' : 'text-brand-100 hover:bg-white/10'
             }`}
           >
             {t(`region.${option}`)}

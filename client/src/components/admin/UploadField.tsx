@@ -107,7 +107,7 @@ export const UploadField = ({
           rel="noopener noreferrer"
           className="text-sm text-brand-cyan hover:underline"
         >
-          Open current file &rarr;
+          Open current file
         </a>
       )}
       {hint && <p className="text-xs text-brand-200">{hint}</p>}

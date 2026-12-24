@@ -23,15 +23,16 @@ const BASE =
 
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-brand-cyan text-brand-900 hover:bg-brand-mint',
-  accent: 'bg-accent text-white hover:bg-accent-600',
+  // Dark text: white on this orange is only 2.8:1, below the 4.5:1 minimum.
+  accent: 'bg-accent text-brand-950 hover:bg-accent-400',
   outline: 'border border-brand-cyan/60 text-brand-cyan hover:bg-brand-cyan/10',
   ghost: 'text-brand-100 hover:bg-white/10',
 };
 
 const SIZES: Record<Size, string> = {
-  sm: 'px-3 py-1.5 text-sm',
-  md: 'px-4 py-2 text-sm',
-  lg: 'px-6 py-3 text-base',
+  sm: 'min-h-11 min-w-11 px-3 text-sm',
+  md: 'min-h-11 px-4 py-2 text-sm',
+  lg: 'min-h-12 px-6 py-3 text-base',
 };
 
 export const Button = ({

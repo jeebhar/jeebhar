@@ -34,13 +34,28 @@
     }
   }
 
+  /* Nothing may scroll the page sideways; `clip` keeps the sticky header working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2 {
+    @apply font-display;
+
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
   body {
     @apply min-h-screen bg-brand-950 font-sans text-brand-100 antialiased;
 
-    background-image:
-      radial-gradient(circle at 15% -10%, rgb(107 205 218 / 14%) 0%, transparent 45%),
-      radial-gradient(circle at 85% 5%, rgb(118 206 187 / 10%) 0%, transparent 40%),
-      linear-gradient(180deg, #062330 0%, #041a24 55%, #03131b 100%);
+    background-image: linear-gradient(
+      180deg,
+      theme('colors.brand.900') 0%,
+      theme('colors.brand.950') 100%
+    );
     background-attachment: fixed;
   }
 

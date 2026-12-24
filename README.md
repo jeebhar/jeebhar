@@ -66,9 +66,9 @@ jeebhar.config.json ──► npm run build:bluehost ──► dist-bluehost/  (
 | Section                  | Edited in `/#/admin` as        | Notes                                                       |
 | ------------------------ | ------------------------------ | ----------------------------------------------------------- |
 | Hero (first screen)      | Top of the page                | The pitch to restaurants, with a call to action             |
-| Our Services             | Our Services                   | Tiles; click one to expand the long text                    |
-| Our Experience           | Media kit numbers              | Reach, followers, interactions… from the media kit          |
-| Our Work                 | Our Work                       | Photo cards, → arrow for more; **Upload…** for photos       |
+| Our Services             | Our Services                   | Rows; click one to expand the long text                     |
+| Our Experience           | Media kit numbers              | From the media kit; the first three are shown large         |
+| Our Work                 | Our Work                       | Photo cards that scroll; **Upload…** for photos             |
 | Our Reels / Travel Reels | Reels                          | Cover photo opens the Instagram reel in a new tab           |
 | Contact Us               | —                              | Name, email, phone, subject, message → emailed to you       |
 | Footer                   | Contact details & social links | Address, email, phone, Facebook, YouTube, Instagram, TikTok |

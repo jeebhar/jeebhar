@@ -272,7 +272,7 @@ export const AdminPage = ({ content, onSaved, onExit }: AdminPageProps) => {
 
           <EditableRowList
             legend="Our Services"
-            description="Tiles that expand into the long text when clicked."
+            description="Rows that expand into the long text when clicked."
             list={editor.services}
             fields={SERVICE_FIELDS}
             addLabel="Add service"
@@ -282,7 +282,7 @@ export const AdminPage = ({ content, onSaved, onExit }: AdminPageProps) => {
 
           <EditableRowList
             legend="Our Experience — media kit numbers"
-            description="Followers, interactions and other headline numbers. Up to 12."
+            description="Followers, interactions and other headline numbers. The first three are shown large. Up to 12."
             list={editor.metrics}
             fields={METRIC_FIELDS}
             addLabel="Add number"

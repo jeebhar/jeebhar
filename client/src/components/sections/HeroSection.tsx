@@ -59,15 +59,11 @@ export const HeroSection = ({
 
       <div className="mx-auto w-full max-w-6xl px-4 py-20 md:py-28">
         <div className="grid gap-6">
-          {eyebrow && (
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-cyan">
-              {eyebrow}
-            </p>
-          )}
+          {eyebrow && <p className="text-lg font-semibold text-brand-cyan">{eyebrow}</p>}
 
           <h1
             id="home-heading"
-            className="max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl"
+            className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
           >
             {heading}
           </h1>
@@ -82,7 +78,7 @@ export const HeroSection = ({
               href={mediaKitUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-lg border border-brand-cyan/60 bg-brand-950/40 px-6 py-3 font-semibold text-brand-cyan backdrop-blur-sm transition hover:bg-brand-cyan/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan"
+              className="inline-flex items-center justify-center min-h-12 rounded-lg border border-brand-cyan/60 bg-brand-950/40 px-6 py-3 font-semibold text-brand-cyan backdrop-blur-sm transition hover:bg-brand-cyan/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan"
             >
               {t('hero.mediaKit')}
             </a>

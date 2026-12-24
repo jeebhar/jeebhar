@@ -110,19 +110,22 @@ export const ContactSection = ({ contact }: ContactSectionProps) => {
             <p className="text-sm leading-snug text-brand-100">{t('contact.personal')}</p>
           </div>
           <h3 className="text-lg font-semibold text-white">{t('contact.direct')}</h3>
-          <address className="mt-4 grid gap-3 text-sm not-italic text-brand-100">
-            <span>{contact.address}</span>
-            <a href={`mailto:${contact.email}`} className="text-brand-cyan hover:text-brand-mint">
+          <address className="mt-3 grid text-base not-italic text-brand-100">
+            <span className="inline-flex min-h-11 items-center">{contact.address}</span>
+            <a
+              href={`mailto:${contact.email}`}
+              className="inline-flex min-h-11 items-center text-brand-cyan hover:text-brand-mint"
+            >
               {contact.email}
             </a>
             <a
               href={`tel:${contact.phone.replace(/\s/g, '')}`}
-              className="text-brand-cyan hover:text-brand-mint"
+              className="inline-flex min-h-11 items-center text-brand-cyan hover:text-brand-mint"
             >
               {contact.phone}
             </a>
           </address>
-          <SocialLinks contact={contact} size="sm" className="mt-5" />
+          <SocialLinks contact={contact} size="sm" className="mt-4" />
         </aside>
       </div>
     </Section>

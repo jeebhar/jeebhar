@@ -30,6 +30,7 @@ export default {
           950: '#03131B',
         },
         accent: {
+          400: '#FF8F55',
           DEFAULT: '#F7732F',
           600: '#DF5C19',
           700: '#B9480F',
@@ -37,6 +38,8 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        // Headings and big numbers only; body text stays in Inter.
+        display: ['Gabarito', 'Inter', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
         '6xl': '72rem',

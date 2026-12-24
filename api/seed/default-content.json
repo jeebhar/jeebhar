@@ -39,12 +39,12 @@
         "de": "Markenmanagement"
       },
       "shortDescription": {
-        "en": "Build a memorable identity customers trust.",
-        "de": "Eine unverwechselbare Identität, der Kunden vertrauen."
+        "en": "One voice and one look across every post.",
+        "de": "Eine Stimme und ein Look in jedem Post."
       },
       "longDescription": {
-        "en": "We shape your brand voice, visual identity and communication strategy so every post, reel and campaign reinforces the same positioning.",
-        "de": "Wir entwickeln Markenstimme, visuelle Identität und Kommunikationsstrategie, damit jeder Post, jedes Reel und jede Kampagne dieselbe Positionierung stärkt."
+        "en": "We define how your brand speaks and looks, then keep every post, reel and campaign to it.",
+        "de": "Wir legen fest, wie Ihre Marke spricht und aussieht, und halten jeden Post, jedes Reel und jede Kampagne daran."
       }
     },
     {
@@ -54,12 +54,12 @@
         "de": "Social-Media-Management"
       },
       "shortDescription": {
-        "en": "Consistent publishing and growth-focused execution.",
-        "de": "Regelmäßige Veröffentlichungen mit Fokus auf Wachstum."
+        "en": "We run your channels, from the content plan to the numbers.",
+        "de": "Wir betreuen Ihre Kanäle, vom Redaktionsplan bis zu den Zahlen."
       },
       "longDescription": {
-        "en": "From content calendars to community engagement and analytics, we run your channels end to end with a growth mindset.",
-        "de": "Von Redaktionsplänen über Community-Management bis zur Auswertung betreuen wir Ihre Kanäle komplett – mit klarem Blick auf Wachstum."
+        "en": "We plan the calendar, publish the posts, answer your community and show you what worked.",
+        "de": "Wir planen den Kalender, veröffentlichen die Posts, antworten Ihrer Community und zeigen Ihnen, was funktioniert hat."
       }
     },
     {
@@ -69,12 +69,12 @@
         "de": "Content-Produktion"
       },
       "shortDescription": {
-        "en": "High-converting visuals and narratives.",
-        "de": "Bilder und Geschichten, die überzeugen."
+        "en": "Photos, videos and copy for your products and places.",
+        "de": "Fotos, Videos und Texte für Ihre Produkte und Orte."
       },
       "longDescription": {
-        "en": "We produce scroll-stopping photo, video and copy for your products, places and experiences, made for the expat audience that follows and trusts us.",
-        "de": "Wir produzieren Fotos, Videos und Texte für Ihre Produkte, Orte und Erlebnisse, die zum Anhalten bringen – gemacht für die Expat-Community, die uns folgt und vertraut."
+        "en": "We shoot, edit and write for your products, places and experiences, made for the expats who already follow us.",
+        "de": "Wir fotografieren, filmen, schneiden und texten für Ihre Produkte, Orte und Erlebnisse, gemacht für die Expats, die uns schon folgen."
       }
     },
     {
@@ -84,12 +84,12 @@
         "de": "Social-Media-Werbung"
       },
       "shortDescription": {
-        "en": "Paid campaigns built for ROI.",
-        "de": "Bezahlte Kampagnen mit messbarem ROI."
+        "en": "Paid campaigns with one clear goal.",
+        "de": "Bezahlte Kampagnen mit einem klaren Ziel."
       },
       "longDescription": {
-        "en": "We design and optimise ad funnels for awareness, bookings, online orders and repeat customers with data-backed targeting.",
-        "de": "Wir planen und optimieren Anzeigen-Funnels für Reichweite, Reservierungen, Online-Bestellungen und Stammgäste – mit datenbasiertem Targeting."
+        "en": "We set up and improve ads for the result you need: awareness, bookings, online orders or repeat customers.",
+        "de": "Wir erstellen und verbessern Anzeigen für das Ergebnis, das Sie brauchen: Bekanntheit, Buchungen, Online-Bestellungen oder Stammkunden."
       }
     }
   ],
@@ -418,20 +418,12 @@
       "value": "3M"
     },
     {
-      "_id": "metric-02",
+      "_id": "metric-05",
       "label": {
-        "en": "Impressions",
-        "de": "Impressionen"
+        "en": "Facebook followers",
+        "de": "Facebook-Follower"
       },
-      "value": "90K"
-    },
-    {
-      "_id": "metric-03",
-      "label": {
-        "en": "Average likes per post",
-        "de": "Ø Likes pro Beitrag"
-      },
-      "value": "2K"
+      "value": "15K"
     },
     {
       "_id": "metric-04",
@@ -442,12 +434,20 @@
       "value": "9.7K"
     },
     {
-      "_id": "metric-05",
+      "_id": "metric-03",
       "label": {
-        "en": "Facebook followers",
-        "de": "Facebook-Follower"
+        "en": "Average likes per post",
+        "de": "Ø Likes pro Beitrag"
       },
-      "value": "15K"
+      "value": "2K"
+    },
+    {
+      "_id": "metric-02",
+      "label": {
+        "en": "Impressions",
+        "de": "Impressionen"
+      },
+      "value": "90K"
     },
     {
       "_id": "metric-06",

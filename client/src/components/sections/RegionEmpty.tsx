@@ -14,7 +14,7 @@ export const RegionEmpty = () => {
       <button
         type="button"
         onClick={() => setRegion('all')}
-        className="rounded-lg border border-brand-cyan/60 px-3 py-1.5 text-sm font-semibold text-brand-cyan transition hover:bg-brand-cyan/10"
+        className="rounded-lg border border-brand-cyan/60 min-h-11 px-4 text-sm font-semibold text-brand-cyan transition hover:bg-brand-cyan/10"
       >
         {t('region.showAll')}
       </button>

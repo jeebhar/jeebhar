@@ -46,14 +46,14 @@ export const Header = ({ mediaKitUrl, brandName }: HeaderProps) => {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-950/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
         <a
           href="/#home"
           onClick={(event) => {
             event.preventDefault();
             go('home');
           }}
-          className="shrink-0 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
+          className="flex min-h-11 shrink-0 items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
           aria-label={t('nav.backToTop', { brand: brandName })}
         >
           <Logo variant="full" height={36} />
@@ -69,7 +69,7 @@ export const Header = ({ mediaKitUrl, brandName }: HeaderProps) => {
                 event.preventDefault();
                 go(section.id);
               }}
-              className={`rounded-md px-3 py-2 text-sm font-medium transition ${
+              className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-sm font-medium transition ${
                 activeSection === section.id
                   ? 'bg-brand-cyan/15 text-brand-cyan'
                   : 'text-brand-100 hover:bg-white/10 hover:text-white'
@@ -82,7 +82,7 @@ export const Header = ({ mediaKitUrl, brandName }: HeaderProps) => {
             href={mediaKitUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan"
+            className="ml-2 inline-flex min-h-11 items-center whitespace-nowrap rounded-lg border border-brand-cyan/60 px-4 text-sm font-semibold text-brand-cyan transition hover:bg-brand-cyan/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan"
           >
             {t('nav.mediaKit')}
           </a>
@@ -136,7 +136,7 @@ export const Header = ({ mediaKitUrl, brandName }: HeaderProps) => {
                 href={mediaKitUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-md px-3 py-2.5 font-semibold text-accent hover:bg-white/10"
+                className="block rounded-md px-3 py-2.5 font-semibold text-brand-cyan hover:bg-white/10"
               >
                 {t('nav.mediaKit')}
               </a>

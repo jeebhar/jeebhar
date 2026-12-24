@@ -22,6 +22,8 @@ import { useState } from 'react';
  * the item, so labelling it here would announce the title twice.
  */
 
+type Aspect = 'portrait' | 'landscape';
+
 interface MediaCoverProps {
   src: string;
   /** The image's alt text, and the text shown on the tile beneath. */
@@ -29,15 +31,15 @@ interface MediaCoverProps {
   /** Short label on the tile, e.g. "Food & ads". */
   badge?: string;
   /** Reels are portrait; work cards are landscape. */
-  aspect?: 'portrait' | 'landscape';
+  aspect?: Aspect;
   /**
-   * Video covers (reels): the photo is softly blurred and dimmed, with a play
-   * badge on top, so it reads as "a video" at a glance. Work photos stay sharp.
+   * Video covers (reels): the photo is dimmed slightly, with a play badge on
+   * top, so it reads as "a video" at a glance. The photo itself stays sharp.
    */
   showPlayIcon?: boolean;
 }
 
-const ASPECT: Record<'portrait' | 'landscape', string> = {
+const ASPECT: Record<Aspect, string> = {
   portrait: 'aspect-[9/12]',
   landscape: 'aspect-[4/3]',
 };
@@ -64,11 +66,8 @@ export const MediaCover = ({
         data-testid="media-cover-tile"
         className="absolute inset-0 grid place-items-center bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950"
       >
-        <span className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-cyan/20 blur-2xl" />
-        <span className="pointer-events-none absolute -bottom-12 -left-8 h-40 w-40 rounded-full bg-accent/15 blur-2xl" />
-
         {badge && (
-          <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-widest text-brand-100">
+          <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-semibold text-brand-100">
             {badge}
           </span>
         )}
@@ -83,9 +82,9 @@ export const MediaCover = ({
           decoding="async"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition duration-300 ${
-            showPlayIcon ? 'scale-105 blur-[2px] group-hover:blur-0' : ''
-          } ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+            loaded ? 'opacity-100' : 'opacity-0'
+          }`}
         />
       )}
 
@@ -95,9 +94,9 @@ export const MediaCover = ({
           <span
             aria-hidden="true"
             data-testid="media-cover-play"
-            className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-brand-900 shadow-lg ring-4 ring-white/25 transition group-hover:scale-110 group-hover:bg-accent group-hover:text-white"
+            className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-brand-900 shadow-lg transition-colors group-hover:bg-accent group-hover:text-brand-950"
           >
-            <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor">
+            <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6" fill="currentColor">
               <path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z" />
             </svg>
           </span>

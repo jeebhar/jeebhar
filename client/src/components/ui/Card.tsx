@@ -15,7 +15,7 @@ interface CardProps {
   children: ReactNode;
 }
 
-const BASE = 'overflow-hidden rounded-2xl border border-white/10 bg-brand-800/50 backdrop-blur-sm';
+const BASE = 'overflow-hidden rounded-2xl border border-white/10 bg-brand-800/50';
 const INTERACTIVE =
   'transition hover:border-brand-cyan/50 hover:bg-brand-800/80 ' +
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ' +

@@ -130,7 +130,7 @@ These are structural choices, not a polish pass, and `eslint-plugin-jsx-a11y` fa
 - **Focus is always visible.** A global `:focus-visible` outline plus per-component focus rings.
 - **Skip link.** First focusable element on the page jumps to `#main`.
 - **Motion is opt-out.** `scrollToSection` checks `prefers-reduced-motion`, and the stylesheet neutralises animation for the same users.
-- **Carousel arrows are labelled** and reachable by keyboard.
+- **Carousel arrows are labelled** and reachable by keyboard. The rails drift slowly by themselves; they stop on hover, keyboard focus and Pause, and start paused for visitors who prefer reduced motion.
 - **Layout does not shift.** `Logo` sets explicit width and height from the artwork's intrinsic ratio, and `MediaCover` reserves its aspect ratio.
 - **One broken section cannot blank the page.** Each section on the homepage sits in an `ErrorBoundary`. React unmounts the whole tree when a render throws, so without this a single unexpected value produced a white screen with nothing but a console error.
 

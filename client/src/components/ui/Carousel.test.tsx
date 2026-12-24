@@ -4,114 +4,152 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Carousel } from './Carousel';
 
 /**
- * jsdom has no layout, so the rail's sizes are set by hand: 3 cards of 300px
- * in a 400px-wide viewport, i.e. it overflows and can move.
+ * jsdom has no layout, so sizes are set by hand: 300px cards without a gap in a
+ * 400px-wide rail. Three cards overflow; one fits.
  */
-const layout = (scrollLeft = 0) => {
+const renderCarousel = (items = ['a', 'b', 'c']) => {
+  render(
+    <Carousel
+      items={items}
+      keyOf={(item) => item}
+      renderItem={(item) => <a href={`#${item}`}>{item}</a>}
+      label="Our work"
+      speed={100}
+    />
+  );
   const rail = screen.getByRole('list', { name: 'Our work' });
-  Object.defineProperties(rail, {
-    scrollWidth: { configurable: true, value: 900 },
-    clientWidth: { configurable: true, value: 400 },
-    scrollLeft: { configurable: true, writable: true, value: scrollLeft },
-  });
-  rail.scrollBy = vi.fn();
   rail.scrollTo = vi.fn();
   return rail;
 };
 
-const renderCarousel = () =>
-  render(
-    <Carousel
-      items={['a', 'b', 'c']}
-      keyOf={(item) => item}
-      renderItem={(item) => <span>{item}</span>}
-      label="Our work"
-      intervalMs={1000}
-    />
-  );
+const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 
-beforeEach(() => vi.useFakeTimers());
-afterEach(() => vi.useRealTimers());
+beforeEach(() => {
+  vi.useFakeTimers({
+    toFake: [
+      'setTimeout',
+      'clearTimeout',
+      'requestAnimationFrame',
+      'cancelAnimationFrame',
+      'performance',
+      'Date',
+    ],
+  });
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(400);
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+    width: 300,
+  } as DOMRect);
+});
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+});
 
 describe('Carousel', () => {
-  it('moves forward on its own', () => {
-    renderCarousel();
-    const rail = layout();
+  it('drifts slowly and continuously on its own', () => {
+    const rail = renderCarousel();
 
-    act(() => vi.advanceTimersByTime(1000));
+    wait(500);
+    const halfway = rail.scrollLeft;
+    wait(500);
 
-    expect(rail.scrollBy).toHaveBeenCalledTimes(1);
+    expect(halfway).toBeGreaterThan(30);
+    expect(halfway).toBeLessThan(60);
+    expect(rail.scrollLeft).toBeGreaterThan(80);
+    expect(rail.scrollLeft).toBeLessThan(110);
   });
 
-  it('wraps back to the first card at the end', () => {
-    renderCarousel();
-    const rail = layout(500);
+  it('loops without an end: after one full set it is back at the start', () => {
+    const rail = renderCarousel();
 
-    act(() => vi.advanceTimersByTime(1000));
+    rail.scrollLeft = 890; // one set is 3 × 300 = 900px
+    wait(500);
 
-    expect(rail.scrollTo).toHaveBeenCalledWith({ left: 0, behavior: 'smooth' });
+    expect(rail.scrollLeft).toBeGreaterThan(0);
+    expect(rail.scrollLeft).toBeLessThan(60);
   });
 
-  it('the back arrow on the first card jumps to the last', () => {
-    renderCarousel();
-    const rail = layout(0);
+  it('stops while the mouse is over the cards and carries on after', () => {
+    const rail = renderCarousel();
+    wait(300);
 
-    fireEvent.click(screen.getByRole('button', { name: /backwards/i }));
+    fireEvent.pointerEnter(rail, { pointerType: 'mouse' });
+    const held = rail.scrollLeft;
+    wait(3000);
+    expect(rail.scrollLeft).toBe(held);
 
-    expect(rail.scrollTo).toHaveBeenCalledWith({ left: 500, behavior: 'smooth' });
+    fireEvent.pointerLeave(rail);
+    wait(300);
+    expect(rail.scrollLeft).toBeGreaterThan(held);
   });
 
-  it('holds still for a while after the visitor uses the arrows', () => {
-    renderCarousel();
-    const rail = layout(100);
-
-    fireEvent.click(screen.getByRole('button', { name: /forwards/i }));
-    expect(rail.scrollBy).toHaveBeenCalledTimes(1);
-
-    act(() => vi.advanceTimersByTime(3000));
-    expect(rail.scrollBy).toHaveBeenCalledTimes(1);
-  });
-
-  it('holds still while the cards are hovered', () => {
-    renderCarousel();
-    const rail = layout();
-
-    fireEvent.mouseEnter(rail);
-    act(() => vi.advanceTimersByTime(3000));
-
-    expect(rail.scrollBy).not.toHaveBeenCalled();
-  });
-
-  it('stops when paused and starts again on play', () => {
-    renderCarousel();
-    const rail = layout();
+  it('stops on Pause and starts again on Play', () => {
+    const rail = renderCarousel();
+    wait(300);
 
     fireEvent.click(screen.getByRole('button', { name: 'Pause Our work' }));
-    act(() => vi.advanceTimersByTime(3000));
-    expect(rail.scrollBy).not.toHaveBeenCalled();
+    const held = rail.scrollLeft;
+    wait(3000);
+    expect(rail.scrollLeft).toBe(held);
 
     // Regression: the Play button keeps focus and the mouse after the click;
     // that must not keep the rail still.
     const play = screen.getByRole('button', { name: 'Play Our work' });
-    fireEvent.mouseEnter(play);
     play.focus();
     fireEvent.click(play);
-    expect(rail.scrollBy).toHaveBeenCalledTimes(1); // moves at once on Play
+    wait(300);
+    expect(rail.scrollLeft).toBeGreaterThan(held);
+  });
 
-    act(() => vi.advanceTimersByTime(1000));
-    expect(rail.scrollBy).toHaveBeenCalledTimes(2);
+  it('the arrows step to the next and previous card, then it waits a moment', () => {
+    const rail = renderCarousel();
+
+    rail.scrollLeft = 450;
+    fireEvent.click(screen.getByRole('button', { name: /forwards/i }));
+    expect(rail.scrollTo).toHaveBeenLastCalledWith({ left: 600, behavior: 'smooth' });
+
+    wait(2000);
+    expect(rail.scrollLeft).toBe(450);
+
+    fireEvent.click(screen.getByRole('button', { name: /backwards/i }));
+    expect(rail.scrollTo).toHaveBeenLastCalledWith({ left: 300, behavior: 'smooth' });
+  });
+
+  it('going back from the first card continues into the last', () => {
+    const rail = renderCarousel();
+
+    fireEvent.click(screen.getByRole('button', { name: /backwards/i }));
+
+    expect(rail.scrollLeft).toBe(900);
+    expect(rail.scrollTo).toHaveBeenCalledWith({ left: 600, behavior: 'smooth' });
+  });
+
+  it('hides the second copy from screen readers and the keyboard', () => {
+    renderCarousel();
+
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    const copies = document.querySelectorAll('li[aria-hidden="true"] a');
+    expect(copies).toHaveLength(3);
+    copies.forEach((link) => expect(link).toHaveAttribute('tabindex', '-1'));
+  });
+
+  it('stays still, without controls, when every card fits', () => {
+    const rail = renderCarousel(['a']);
+    wait(1000);
+
+    expect(rail.scrollLeft).toBe(0);
+    expect(document.querySelectorAll('li')).toHaveLength(1);
+    expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('starts paused for visitors who prefer reduced motion', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(
       (query: string) => ({ matches: query.includes('reduce') }) as MediaQueryList
     );
-    renderCarousel();
-    const rail = layout();
+    const rail = renderCarousel();
+    wait(1000);
 
-    act(() => vi.advanceTimersByTime(3000));
-
-    expect(rail.scrollBy).not.toHaveBeenCalled();
+    expect(rail.scrollLeft).toBe(0);
     expect(screen.getByRole('button', { name: 'Play Our work' })).toBeInTheDocument();
   });
 });

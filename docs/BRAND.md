@@ -10,13 +10,23 @@ Sampled directly from the logo artwork and declared once in `client/tailwind.con
 | `brand-cyan` | `#6BCDDA` | primary interactive colour — links, active nav, primary buttons |
 | `brand-mint` | `#76CEBB` | success states, secondary accent                                |
 | `accent`     | `#F7732F` | the map pin's orange — calls to action only                     |
+| `accent-400` | `#FF8F55` | hover state of the orange button                                |
 | `brand-950`  | `#03131B` | page background                                                 |
 | `brand-800`  | `#062F42` | card surfaces                                                   |
 | `brand-100`  | `#CDE9EF` | body text on dark                                               |
 
 Use the token, never the hex. A brand refresh should be a change to `tailwind.config.ts` alone.
 
-`accent` is reserved for the primary action in a view. If two orange buttons are visible at once, one of them is wrong.
+`accent` is reserved for the primary action in a view. If two orange buttons are visible at once, one of them is wrong. Text on orange is always `brand-950`: white on orange is only 2.8:1, below the 4.5:1 minimum.
+
+## Type
+
+| Use                      | Font     | Tailwind       |
+| ------------------------ | -------- | -------------- |
+| Headings and big numbers | Gabarito | `font-display` |
+| Everything else          | Inter    | `font-sans`    |
+
+Both are served from our own domain through `@fontsource` (no request to Google Fonts, for GDPR). Labels are written in normal sentence case, not spaced-out capitals.
 
 ## Generated files
 
