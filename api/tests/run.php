@@ -112,7 +112,7 @@ $page = static fn (string $host, string $path = '/') =>
 $test('jeebhar.de is served in German with the German title', function () use ($page, $assert) {
     $html = $page('www.jeebhar.de')['html'];
     $assert(str_contains($html, '<html lang="de">'), 'lang not de');
-    $assert(str_contains($html, '<title>Jeebhar | Social-Media-Marketing &amp; UGC für Expats'), 'German title missing');
+    $assert(str_contains($html, '<title>Jeebhar | Indische Food- &amp; Reise-Influencer in Deutschland</title>'), 'German title missing');
     $assert(str_contains($html, '<h2>Unsere Leistungen</h2>'), 'German snapshot missing');
 });
 
@@ -193,6 +193,52 @@ $test('robots.txt and sitemap.xml point at the requesting domain and list all ve
     $assert(simplexml_load_string($xml) !== false, 'sitemap is not valid XML');
     $assert(str_contains($xml, '<loc>https://jeebhar.de/</loc>'), 'loc');
     $assert(substr_count($xml, 'xhtml:link') === 4, 'alternates');
+});
+
+$test('landing pages: 200, indexable, own title, canonical and hreflang on every domain', function () use ($page, $assert) {
+    $de = $page('jeebhar.de', '/influencer-germany/');
+    $assert($de['status'] === 200, 'status');
+    $assert(!str_contains($de['html'], 'noindex'), 'noindex');
+    $assert(str_contains($de['html'], '<title>Indische Influencer in Deutschland für Marken | Jeebhar</title>'), 'German title');
+    $assert(str_contains($de['html'], 'rel="canonical" href="https://jeebhar.de/influencer-germany"'), 'canonical');
+    $assert(str_contains($de['html'], 'hreflang="en-IN" href="https://jeebhar.in/influencer-germany"'), 'hreflang');
+    $assert(str_contains($de['html'], '<h2>Wen Sie mit uns erreichen</h2>'), 'heading markup');
+    $assert(substr_count($de['html'], '<h1>') === 1, 'one h1');
+    $assert(str_contains($de['html'], 'href="/influencer-india"'), 'links to the other pages');
+    $assert($page('jeebhar.com', '/influencer-mars')['status'] === 404, 'unknown landing page');
+    $assert(str_contains($page('jeebhar.com')['html'], '<a href="/influencer-germany">'), 'linked from home');
+});
+
+$test('jeebhar.in has its own title; blank falls back to the general one', function () use ($seed, $domains, $template, $page, $assert) {
+    $assert(str_contains($page('jeebhar.in')['html'], '<title>' . $seed['seoTitleIndia']['en'] . '</title>'), 'India title');
+    $seed['seoTitleIndia'] = ['en' => '', 'de' => ''];
+    $html = (new Jeebhar\PageRenderer($domains))->render($template, (new ContentValidator())->complete($seed), 'jeebhar.in', '/')['html'];
+    $assert(str_contains($html, '<title>' . htmlspecialchars($seed['seoTitle']['en']) . '</title>'), 'fallback');
+});
+
+$test('the site name for Google is the brand, not the page title', function () use ($page, $assert) {
+    foreach (['/', '/influencer-europe'] as $path) {
+        preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $page('jeebhar.de', $path)['html'], $m);
+        $site = array_values(array_filter(json_decode($m[1], true)['@graph'], static fn (array $n): bool => $n['@type'] === 'WebSite'))[0];
+        $assert($site['name'] === 'Jeebhar' && $site['alternateName'] === 'jeebhar.de', "site name on $path");
+    }
+});
+
+$test('sitemap.xml lists the landing pages', function () use ($seed, $domains, $assert) {
+    $xml = simplexml_load_string((new Jeebhar\PageRenderer($domains))->sitemap('jeebhar.in', '2026-12-26', $seed));
+    $assert($xml !== false && count($xml->url) === 4, 'url count');
+    $assert((string) $xml->url[1]->loc === 'https://jeebhar.in/influencer-germany', 'loc');
+});
+
+$test('landing page addresses: only a-z, 0-9 and hyphens', function () use ($seed, $assert) {
+    $seed['landingPages'][0]['slug'] = '../api';
+    try {
+        (new ContentValidator())->validate($seed);
+    } catch (HttpError $error) {
+        $assert($error->details[0]['field'] === 'landingPages.0.slug', 'field');
+        return;
+    }
+    throw new RuntimeException('accepted');
 });
 
 $test('Impressum: § 5 DDG details from the content, VAT ID, VSBG, no OS platform', function () use ($seed, $assert) {

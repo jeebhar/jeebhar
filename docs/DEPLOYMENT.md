@@ -137,6 +137,10 @@ File Manager → `jeebhar-data/enquiries.jsonl`.
    Console** once the domains are verified there.
 4. Test structured data with Google's [Rich Results Test](https://search.google.com/test/rich-results)
    on `https://jeebhar.com/`.
+5. In Search Console, **URL inspection** → **Request indexing** for the home page and each
+   landing page (`/influencer-germany`, `/influencer-india`, `/influencer-europe`).
+6. `https://jeebhar.com/robots.txt` must end with a `Sitemap:` line. If it does not, an old
+   `robots.txt` is being served from `public_html`: delete it in File Manager.
 
 ## Troubleshooting
 

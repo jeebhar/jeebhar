@@ -55,6 +55,9 @@ export type SingleFields = Pick<
   | 'aboutImageUrl'
   | 'seoTitle'
   | 'seoDescription'
+  | 'seoTitleIndia'
+  | 'seoDescriptionIndia'
+  | 'landingPages'
   | 'mediaKitUrl'
   | 'contact'
   | 'legal'
@@ -173,6 +176,9 @@ const singlesOf = (content: SiteContentDocument): SingleFields => ({
   aboutImageUrl: content.aboutImageUrl ?? '',
   seoTitle: content.seoTitle ?? emptyText(),
   seoDescription: content.seoDescription ?? emptyText(),
+  seoTitleIndia: content.seoTitleIndia ?? emptyText(),
+  seoDescriptionIndia: content.seoDescriptionIndia ?? emptyText(),
+  landingPages: content.landingPages ?? [],
   mediaKitUrl: content.mediaKitUrl,
   contact: content.contact,
   legal: content.legal ?? emptyLegal(),

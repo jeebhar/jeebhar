@@ -16,6 +16,7 @@ namespace Jeebhar;
  *   url       absolute http(s) URL, or "" when optional
  *   ref       http(s) URL or a site path beginning with "/" (images, media kit)
  *   email     email address
+ *   slug      last part of a page address: a-z, 0-9 and hyphens
  *   enum      one of `values`; anything else (or nothing) becomes `default`
  *   list      array of objects described by `item`
  *   object    nested object described by `fields`
@@ -54,6 +55,9 @@ final class ContentValidator
             // Search engines: the page <title> and meta description, per language.
             'seoTitle' => ['type' => 'text', 'max' => 70],
             'seoDescription' => ['type' => 'text', 'max' => 170],
+            // The same for jeebhar.in; blank = the general title and description.
+            'seoTitleIndia' => ['type' => 'text', 'max' => 70],
+            'seoDescriptionIndia' => ['type' => 'text', 'max' => 170],
             'mediaKitUrl' => ['type' => 'ref', 'default' => '/brand/media-kit.pdf'],
             'services' => ['type' => 'list', 'max' => 24, 'item' => [
                 'title' => ['type' => 'text', 'required' => true, 'max' => 120],
@@ -71,6 +75,18 @@ final class ContentValidator
             'mediaKitMetrics' => ['type' => 'list', 'max' => 12, 'item' => [
                 'label' => ['type' => 'text', 'required' => true, 'max' => 120],
                 'value' => ['type' => 'string', 'required' => true, 'max' => 40],
+            ]],
+            // Pages of their own for what people search for, e.g. /influencer-germany.
+            // `body`: a blank line starts a paragraph, "## " in front makes a heading.
+            'landingPages' => ['type' => 'list', 'max' => 12, 'item' => [
+                'slug' => ['type' => 'slug', 'required' => true, 'max' => 60],
+                'region' => $region,
+                'navLabel' => ['type' => 'text', 'required' => true, 'max' => 60],
+                'seoTitle' => ['type' => 'text', 'required' => true, 'max' => 70],
+                'seoDescription' => ['type' => 'text', 'required' => true, 'max' => 170],
+                'heading' => ['type' => 'text', 'required' => true, 'max' => 160],
+                'intro' => ['type' => 'text', 'max' => 600],
+                'body' => ['type' => 'text', 'required' => true, 'max' => 6000],
             ]],
             // Impressum / privacy policy: who runs the site (§ 5 DDG, Art. 13 DSGVO).
             'legal' => ['type' => 'object', 'fields' => [
@@ -208,6 +224,11 @@ final class ContentValidator
             case 'ref':
                 if (!preg_match('#^(https?://\S+|/\S*)$#i', $text)) {
                     $this->fail($path, 'Enter an https:// URL or a path beginning with "/".');
+                }
+                break;
+            case 'slug':
+                if (!preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $text)) {
+                    $this->fail($path, 'Use only a-z, 0-9 and hyphens.');
                 }
                 break;
             case 'email':

@@ -1,5 +1,5 @@
 import { Logo, SocialLinks } from '../ui';
-import type { ContactDetails } from '../../models/site-content.model';
+import type { ContactDetails, LandingPageContent } from '../../models/site-content.model';
 import { useI18n } from '../../i18n';
 
 /**
@@ -12,9 +12,11 @@ import { useI18n } from '../../i18n';
 interface FooterProps {
   brandName: string;
   contact: ContactDetails;
+  /** Linked on every page, so visitors and search engines find them. */
+  landingPages?: LandingPageContent[];
 }
 
-export const Footer = ({ brandName, contact }: FooterProps) => {
+export const Footer = ({ brandName, contact, landingPages = [] }: FooterProps) => {
   const { t } = useI18n();
   const tel = contact.phone.replace(/\s/g, '');
 
@@ -48,6 +50,26 @@ export const Footer = ({ brandName, contact }: FooterProps) => {
           <h2 className="text-lg font-bold text-white">{t('footer.follow')}</h2>
           <SocialLinks contact={contact} className="mt-3 justify-center" />
         </div>
+
+        {landingPages.length > 0 && (
+          <nav aria-labelledby="footer-topics">
+            <h2 id="footer-topics" className="text-lg font-bold text-white">
+              {t('footer.topics')}
+            </h2>
+            <ul className="mt-1 flex flex-col items-center gap-x-6 text-sm text-brand-100 sm:flex-row sm:flex-wrap sm:justify-center">
+              {landingPages.map((page) => (
+                <li key={page.slug}>
+                  <a
+                    href={`/${page.slug}`}
+                    className="inline-flex min-h-11 items-center hover:text-white"
+                  >
+                    {page.navLabel}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
 
       <div className="border-t border-white/10 px-4 py-5">

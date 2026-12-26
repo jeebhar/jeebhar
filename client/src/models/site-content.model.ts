@@ -85,6 +85,23 @@ export interface LegalDetails {
   vatId: string;
 }
 
+/** A page of its own for one search topic, e.g. /influencer-germany. */
+export interface LandingPageContent {
+  _id?: string;
+  /** Path without the slash. Fixed: changing it breaks links and search results. */
+  slug: string;
+  /** Whose work the page shows. */
+  region?: Region;
+  /** Link text in the footer. */
+  navLabel: string;
+  seoTitle: string;
+  seoDescription: string;
+  heading: string;
+  intro: string;
+  /** A blank line starts a paragraph; "## " in front makes a heading. */
+  body: string;
+}
+
 export interface SiteContent {
   brandName: string;
   heroEyebrow: string;
@@ -104,6 +121,7 @@ export interface SiteContent {
   /** Travel reels — same shape, rendered as its own section. */
   travelReels: ReelItem[];
   mediaKitMetrics: MediaMetric[];
+  landingPages: LandingPageContent[];
   contact: ContactDetails;
   legal?: LegalDetails;
 }
@@ -117,6 +135,11 @@ export type WorkDoc = Localized<WorkItem, 'title' | 'description'>;
 export type ReelDoc = Localized<ReelItem, 'title'>;
 export type MetricDoc = Localized<MediaMetric, 'label'>;
 
+export type LandingPageDoc = Localized<
+  LandingPageContent,
+  'navLabel' | 'seoTitle' | 'seoDescription' | 'heading' | 'intro' | 'body'
+>;
+
 export interface SiteContentDocument {
   brandName: string;
   heroEyebrow: LocalizedText;
@@ -129,12 +152,16 @@ export interface SiteContentDocument {
   /** Search engines: page title and meta description. Not shown on the page. */
   seoTitle: LocalizedText;
   seoDescription: LocalizedText;
+  /** The same for jeebhar.in; blank = the general ones. */
+  seoTitleIndia?: LocalizedText;
+  seoDescriptionIndia?: LocalizedText;
   mediaKitUrl: string;
   services: ServiceDoc[];
   work: WorkDoc[];
   reels: ReelDoc[];
   travelReels: ReelDoc[];
   mediaKitMetrics: MetricDoc[];
+  landingPages?: LandingPageDoc[];
   contact: ContactDetails;
   legal: Localized<LegalDetails, 'country'>;
 }

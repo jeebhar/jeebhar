@@ -1,6 +1,7 @@
 # Jeebhar
 
-Marketing site for **Jeebhar**, a social media agency for restaurants and food brands.
+Marketing site for **[Jeebhar](https://jeebhar.com)**, an Indian influencer duo and social media agency in Germany
+for food, travel and lifestyle brands.
 One site on **jeebhar.com**, **jeebhar.de** and **jeebhar.in**, in **English and Deutsch**.
 
 React + TypeScript single-page app, a small PHP API, hosted on **Bluehost** shared hosting.
@@ -103,8 +104,17 @@ engines and link previews need (`api/src/PageRenderer.php`):
 | JSON-LD (`ProfessionalService`)        | Business, areas served, services and social profiles for Google   |
 | Plain-HTML copy of the page in `#root` | Crawlers that don't run JavaScript still read every heading       |
 | `/robots.txt`, `/sitemap.xml`          | Generated per domain                                              |
+| Landing pages                          | One page per search topic, see below                              |
 
-The title and description are edited under **Search engines (Google)** in `/#/admin`.
+The title and description are edited under **Search engines (Google)** in `/#/admin`;
+jeebhar.in has its own pair. The app sets the same title in the browser
+(`client/src/features/content/page-title.ts`), because Google indexes the page after running it.
+
+**Landing pages:** `/influencer-germany`, `/influencer-india` and `/influencer-europe` are stored in
+the content (`landingPages`) and edited as **Search page: …** in `/#/admin`. They are in the sitemap
+and linked in every footer. A new page is a new entry in `landingPages` in
+`api/seed/default-content.json`; once the editor has saved, add it to `content.json` on the server
+as well, because saved content wins over the seed.
 
 ## Legal pages (Impressum, Datenschutz)
 

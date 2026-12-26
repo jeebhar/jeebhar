@@ -15,7 +15,8 @@ import type { I18nValue } from './context';
  *   t('footer.rights', { year: 2026 })    → fills {year}
  *
  * The choice is remembered in localStorage (best effort — private windows may
- * refuse, which is fine) and mirrored to <html lang> and the tab title.
+ * refuse, which is fine) and mirrored to <html lang>. The tab title comes from
+ * the content (features/content/page-title.ts).
  */
 
 const STORAGE_KEY = 'jeebhar.language';
@@ -56,7 +57,6 @@ export const I18nProvider = ({ children, initial }: I18nProviderProps) => {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = translate(language, 'meta.title');
   }, [language]);
 
   const value = useMemo<I18nValue>(

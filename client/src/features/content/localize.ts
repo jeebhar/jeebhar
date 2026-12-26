@@ -56,6 +56,15 @@ export const localizeContent = (doc: SiteContentDocument, language: Language): S
     ...metric,
     label: pick(metric.label, language),
   })),
+  landingPages: (doc.landingPages ?? []).map((page) => ({
+    ...page,
+    navLabel: pick(page.navLabel, language),
+    seoTitle: pick(page.seoTitle, language),
+    seoDescription: pick(page.seoDescription, language),
+    heading: pick(page.heading, language),
+    intro: pick(page.intro, language),
+    body: pick(page.body, language),
+  })),
   contact: doc.contact,
   legal: doc.legal ? { ...doc.legal, country: pick(doc.legal.country, language) } : undefined,
 });

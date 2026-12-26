@@ -91,6 +91,7 @@ const en = {
   'footer.follow': 'Follow',
   'footer.rights': '© {year} {brand}. All rights reserved.',
   'footer.legal': 'Legal',
+  'footer.topics': 'Work with us',
   'footer.imprint': 'Legal notice',
   'footer.privacy': 'Privacy policy',
   'legal.loading': 'Loading…',
@@ -101,9 +102,6 @@ const en = {
   'page.loading': 'Loading…',
   'page.loadFailed': 'We could not load the site',
   'page.retry': 'Try again',
-
-  // Document
-  'meta.title': 'Jeebhar | Social media marketing & UGC to reach expats in Europe',
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -186,6 +184,7 @@ const de: Messages = {
   'footer.follow': 'Folgen',
   'footer.rights': '© {year} {brand}. Alle Rechte vorbehalten.',
   'footer.legal': 'Rechtliches',
+  'footer.topics': 'Zusammenarbeit',
   'footer.imprint': 'Impressum',
   'footer.privacy': 'Datenschutz',
   'legal.loading': 'Wird geladen …',
@@ -196,8 +195,6 @@ const de: Messages = {
   'page.loading': 'Wird geladen…',
   'page.loadFailed': 'Die Seite konnte nicht geladen werden',
   'page.retry': 'Erneut versuchen',
-
-  'meta.title': 'Jeebhar | Social-Media-Marketing & UGC für Expats in Europa',
 };
 
 export const MESSAGES = { en, de } as const satisfies Record<string, Messages>;

@@ -9,6 +9,7 @@ import { uploadFile } from '../features/content/api/content.api';
 import { useContentEditor } from '../features/content/hooks/use-content-editor';
 import type {
   ContactDetails,
+  LandingPageDoc,
   MetricDoc,
   ReelDoc,
   ServiceDoc,
@@ -87,6 +88,19 @@ const REEL_FIELDS: ReadonlyArray<FieldDescriptor<ReelDoc>> = [
     hint: 'Leave blank to show a branded tile.',
   },
   REGION_FIELD,
+];
+
+const LANDING_FIELDS: ReadonlyArray<{
+  key: 'navLabel' | 'seoTitle' | 'seoDescription' | 'heading' | 'intro' | 'body';
+  label: string;
+  rows?: number;
+}> = [
+  { key: 'seoTitle', label: 'Google title' },
+  { key: 'seoDescription', label: 'Google description', rows: 3 },
+  { key: 'navLabel', label: 'Link text in the footer' },
+  { key: 'heading', label: 'Heading', rows: 2 },
+  { key: 'intro', label: 'Text under the heading', rows: 3 },
+  { key: 'body', label: 'Text (blank line = new paragraph, ## = heading)', rows: 14 },
 ];
 
 const LEGAL_FIELDS: ReadonlyArray<{
@@ -268,7 +282,46 @@ export const AdminPage = ({ content, onSaved, onExit }: AdminPageProps) => {
               value={singles.seoDescription}
               onChange={(seoDescription) => updateSingles({ seoDescription })}
             />
+            <LocalizedTextField
+              label="Page title on jeebhar.in (empty = same as above)"
+              value={singles.seoTitleIndia}
+              onChange={(seoTitleIndia) => updateSingles({ seoTitleIndia })}
+            />
+            <LocalizedTextField
+              label="Description on jeebhar.in (empty = same as above)"
+              rows={3}
+              value={singles.seoDescriptionIndia}
+              onChange={(seoDescriptionIndia) => updateSingles({ seoDescriptionIndia })}
+            />
           </fieldset>
+
+          {(singles.landingPages ?? []).map((page) => {
+            const patch = (change: Partial<LandingPageDoc>) =>
+              updateSingles({
+                landingPages: (singles.landingPages ?? []).map((other) =>
+                  other.slug === page.slug ? { ...other, ...change } : other
+                ),
+              });
+            return (
+              <fieldset
+                key={page.slug}
+                className="grid gap-4 rounded-2xl border border-white/10 bg-brand-800/30 p-5"
+              >
+                <legend className="px-2 text-lg font-semibold text-white">
+                  Search page: /{page.slug}
+                </legend>
+                {LANDING_FIELDS.map((field) => (
+                  <LocalizedTextField
+                    key={field.key}
+                    label={field.label}
+                    rows={field.rows}
+                    value={page[field.key]}
+                    onChange={(value) => patch({ [field.key]: value })}
+                  />
+                ))}
+              </fieldset>
+            );
+          })}
 
           <EditableRowList
             legend="Our Services"

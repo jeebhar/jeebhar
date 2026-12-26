@@ -23,12 +23,20 @@
   },
   "aboutImageUrl": "/brand/about-us.webp",
   "seoTitle": {
-    "en": "Jeebhar | Social Media Marketing & UGC to Reach Expats in Europe",
-    "de": "Jeebhar | Social-Media-Marketing & UGC für Expats in Europa"
+    "en": "Jeebhar | Indian Food & Travel Influencers in Germany",
+    "de": "Jeebhar | Indische Food- & Reise-Influencer in Deutschland"
   },
   "seoDescription": {
-    "en": "Indian food, travel and lifestyle creators in Germany. Social media, UGC, product marketing and ads that make your brand visible to expats in Europe and India.",
-    "de": "Indische Food-, Reise- und Lifestyle-Creator in Deutschland: Social Media, UGC, Produktmarketing und Ads, die Ihre Marke bei Expats in Europa und Indien sichtbar machen."
+    "en": "Jeebhar is an Indian influencer duo in Germany. Food, travel and lifestyle reels, UGC and social media marketing that reach expats in Europe and India.",
+    "de": "Jeebhar ist ein indisches Influencer-Duo in Deutschland. Food-, Reise- und Lifestyle-Reels, UGC und Social-Media-Marketing für Expats in Europa."
+  },
+  "seoTitleIndia": {
+    "en": "Jeebhar | Indian Influencers in Europe for Indian Brands",
+    "de": ""
+  },
+  "seoDescriptionIndia": {
+    "en": "Jeebhar is an Indian influencer duo living in Germany. We help brands from India reach Indians abroad with food, travel and lifestyle reels, UGC and ads.",
+    "de": ""
   },
   "mediaKitUrl": "/brand/media-kit.pdf",
   "services": [
@@ -494,5 +502,94 @@
       "de": "Deutschland"
     },
     "vatId": "DE457260292"
-  }
+  },
+  "landingPages": [
+    {
+      "_id": "landing-germany",
+      "slug": "influencer-germany",
+      "region": "eu",
+      "navLabel": {
+        "en": "Influencers in Germany",
+        "de": "Influencer in Deutschland"
+      },
+      "seoTitle": {
+        "en": "Indian Influencers in Germany for Brands | Jeebhar",
+        "de": "Indische Influencer in Deutschland für Marken | Jeebhar"
+      },
+      "seoDescription": {
+        "en": "Looking for influencers in Germany? Jeebhar is an Indian creator duo near Frankfurt making food, travel and lifestyle reels and UGC for brands and restaurants.",
+        "de": "Influencer in Deutschland gesucht? Jeebhar ist ein indisches Creator-Duo bei Frankfurt: Food-, Reise- und Lifestyle-Reels und UGC für Marken und Restaurants."
+      },
+      "heading": {
+        "en": "Indian influencers in Germany for food, travel and lifestyle brands",
+        "de": "Indische Influencer in Deutschland für Food-, Reise- und Lifestyle-Marken"
+      },
+      "intro": {
+        "en": "We are Poornima and Devaji, an Indian creator duo based in Offenbach, next to Frankfurt. We make reels, UGC and campaigns for brands that want to reach Indian and international expats in Germany.",
+        "de": "Wir sind Poornima und Devaji, ein indisches Creator-Duo aus Offenbach bei Frankfurt. Wir produzieren Reels, UGC und Kampagnen für Marken, die indische und internationale Expats in Deutschland erreichen möchten."
+      },
+      "body": {
+        "en": "## Who you reach with us\n\nOur community is made up of people who live the way we do: Indians and other internationals who study, work and settle in Germany. According to our media kit, about half of our audience are Indian expats, and our strongest German cities are Frankfurt, Berlin, Stuttgart and Munich.\n\nThey look for places to eat, trips to take and products that fit a life between two cultures. That makes them a good match for restaurants, food and cookware brands, hotels, and services for newcomers.\n\n## What we make for brands in Germany\n\nRestaurant and food reels, filmed on location. We have covered Indian buffets and Nepali momos in Frankfurt, vada pav and vegan food in Stuttgart, and vegetarian food at German fairs.\n\nProduct content and UGC that you can use on your own channels and in your ads. We have worked with Myprotein, HexClad, Stoneline and Temu.\n\nHotel and travel content, including accommodation collaborations with hotels of the Accor group.\n\n## Influencer or agency? Both\n\nYou talk directly to the two people who appear in the videos. We plan the idea, film, edit and publish it to our own community. If you need more than a single post, we also run social media channels and paid campaigns.\n\n## How to start a collaboration\n\nTell us what you want to promote, which city or audience matters to you, and when it should go live. The media kit has our current numbers, and the form below reaches us directly.",
+        "de": "## Wen Sie mit uns erreichen\n\nUnsere Community besteht aus Menschen, die so leben wie wir: Inderinnen, Inder und andere Internationals, die in Deutschland studieren, arbeiten und ankommen. Laut unserem Media Kit sind rund die Hälfte unseres Publikums indische Expats. Unsere stärksten deutschen Städte sind Frankfurt, Berlin, Stuttgart und München.\n\nSie suchen Restaurants, Ausflugsziele und Produkte, die zu einem Leben zwischen zwei Kulturen passen. Das macht sie interessant für Restaurants, Food- und Kochgeschirr-Marken, Hotels und Angebote für Neuankömmlinge.\n\n## Was wir für Marken in Deutschland produzieren\n\nRestaurant- und Food-Reels, gefilmt vor Ort: indische Buffets und nepalesische Momos in Frankfurt, Vada Pav und veganes Essen in Stuttgart, vegetarisches Essen auf deutschen Volksfesten.\n\nProdukt-Content und UGC, den Sie auf Ihren eigenen Kanälen und in Anzeigen nutzen können. Wir haben mit Myprotein, HexClad, Stoneline und Temu gearbeitet.\n\nHotel- und Reise-Content, darunter Unterkunfts-Kooperationen mit Hotels der Accor-Gruppe.\n\n## Influencer oder Agentur? Beides\n\nSie sprechen direkt mit den beiden Menschen, die in den Videos zu sehen sind. Wir entwickeln die Idee, filmen, schneiden und veröffentlichen in unserer eigenen Community. Wenn Sie mehr als einen einzelnen Post brauchen, betreuen wir auch Social-Media-Kanäle und bezahlte Kampagnen.\n\n## So starten Sie eine Kooperation\n\nSchreiben Sie uns, was Sie bewerben möchten, welche Stadt oder Zielgruppe Ihnen wichtig ist und wann es live gehen soll. Unsere aktuellen Zahlen stehen im Media Kit, und das Formular unten erreicht uns direkt."
+      }
+    },
+    {
+      "_id": "landing-india",
+      "slug": "influencer-india",
+      "region": "in",
+      "navLabel": {
+        "en": "Influencers for India",
+        "de": "Influencer für Indien"
+      },
+      "seoTitle": {
+        "en": "Influencers for Indian Brands Going to Europe | Jeebhar",
+        "de": "Influencer für indische Zielgruppen | Jeebhar"
+      },
+      "seoDescription": {
+        "en": "Indian influencers in Germany for brands from India that want to reach Indians abroad, and for European brands that want an Indian audience. Reels, UGC, ads.",
+        "de": "Indische Influencer für Marken, die Menschen aus Indien erreichen möchten: indische Expats in Europa und Publikum in Indien. Reels, UGC und Kampagnen."
+      },
+      "heading": {
+        "en": "Influencers who connect Indian brands and audiences with Europe",
+        "de": "Influencer, die Marken mit indischen Zielgruppen verbinden"
+      },
+      "intro": {
+        "en": "If your brand is in India and your next customers live in Europe, or your brand is in Europe and you want to speak to Indians, we know both sides. We are Indian creators living in Germany.",
+        "de": "Ihre Marke sitzt in Europa und möchte Menschen aus Indien erreichen, oder sie kommt aus Indien und sucht Kundschaft in Europa? Wir kennen beide Seiten: Wir sind indische Creator und leben in Deutschland."
+      },
+      "body": {
+        "en": "## For brands in India that want to reach Indians abroad\n\nIndians in Germany and across Europe keep buying the food, clothes and services they grew up with, and they ask each other where to find them. We are part of that community. We can show your product in a real home and a real kitchen in Europe, and explain it to people who already know what it means to miss it.\n\n## For European brands that want an Indian audience\n\nIndian students, professionals and travellers notice quickly when an advert only looks Indian. We bring the language, the humour and the food habits, and we also know everyday life in Germany. Tourism, hotels, food, cookware and education are natural fits.\n\n## What we can make\n\nReels and short videos, product demos and UGC for your own channels and ads, recipes and taste tests, and travel stories from Germany and Europe for viewers who are planning a move or a trip.\n\nBrands we have worked with include Accor hotels, Myprotein, HexClad, Stoneline and Temu.\n\n## Do you work in India too?\n\nWe are based in Offenbach, near Frankfurt, and work across Europe and India. If your campaign has to be filmed in one particular Indian city, tell us the place and the dates in your message, so we can say right away whether it works.",
+        "de": "## Für europäische Marken, die ein indisches Publikum suchen\n\nStudierende, Fachkräfte und Reisende aus Indien merken schnell, wenn Werbung nur indisch aussieht. Wir bringen Sprache, Humor und Essgewohnheiten mit und kennen gleichzeitig den Alltag in Deutschland. Tourismus, Hotels, Food, Kochgeschirr und Bildung passen besonders gut.\n\n## Für Marken aus Indien, die nach Europa möchten\n\nInderinnen und Inder in Deutschland und Europa kaufen weiterhin Lebensmittel, Kleidung und Angebote, mit denen sie aufgewachsen sind, und fragen einander, wo es sie gibt. Wir gehören zu dieser Community und zeigen Ihr Produkt in einem echten Zuhause und einer echten Küche in Europa.\n\n## Was wir produzieren\n\nReels und Kurzvideos, Produktvorführungen und UGC für Ihre Kanäle und Anzeigen, Rezepte und Geschmackstests sowie Reisegeschichten aus Deutschland und Europa für alle, die einen Umzug oder eine Reise planen.\n\nGearbeitet haben wir unter anderem mit Accor Hotels, Myprotein, HexClad, Stoneline und Temu.\n\n## Arbeiten Sie auch in Indien?\n\nWir leben in Offenbach bei Frankfurt und arbeiten in Europa und Indien. Wenn Ihre Kampagne in einer bestimmten indischen Stadt gedreht werden muss, nennen Sie uns bitte Ort und Zeitraum, damit wir gleich sagen können, ob es klappt."
+      }
+    },
+    {
+      "_id": "landing-europe",
+      "slug": "influencer-europe",
+      "region": "eu",
+      "navLabel": {
+        "en": "Influencers in Europe",
+        "de": "Influencer in Europa"
+      },
+      "seoTitle": {
+        "en": "Indian Travel & Food Influencers in Europe | Jeebhar",
+        "de": "Indische Reise- & Food-Influencer in Europa | Jeebhar"
+      },
+      "seoDescription": {
+        "en": "Indian travel and food influencers in Europe for hotels, tourism and food brands. Reels, UGC and campaigns for expats and Indian travellers, by Jeebhar.",
+        "de": "Indische Reise- und Food-Influencer in Europa für Hotels, Tourismus und Food-Marken. Reels, UGC und Kampagnen für Expats und Reisende aus Indien."
+      },
+      "heading": {
+        "en": "Indian travel and food influencers in Europe",
+        "de": "Indische Reise- und Food-Influencer in Europa"
+      },
+      "intro": {
+        "en": "We eat, travel and explore Europe on a budget and share it with expats who do the same. Hotels, destinations and food brands work with us to become part of those trips.",
+        "de": "Wir essen, reisen und entdecken Europa mit kleinem Budget und teilen das mit Expats, die es genauso machen. Hotels, Reiseziele und Food-Marken arbeiten mit uns, um Teil dieser Reisen zu werden."
+      },
+      "body": {
+        "en": "## Travel content for hotels and destinations\n\nWe film the places ourselves: Belgium, Rüdesheim on the Rhine, a hidden spot in Frankfurt, and where to stay along the way. Our accommodation work includes collaborations with hotels of the Accor group.\n\nMany of our viewers are planning their own trips, so we show what they need to decide: how to get there, what it feels like and what there is to eat.\n\n## Food content across cuisines\n\nOur reels cover Indian, Nepali, Georgian, Vietnamese, Italian, Mexican and German food. Finding good vegetarian food in Europe is one of our regular topics, because it is one of the first questions Indian travellers ask.\n\n## Why a small creator duo can be the right choice\n\nA large account gives you reach across many different groups. We give you one clearly defined group: Indian and international expats in Germany and Europe. If those are your customers, less of your budget goes to people who will never visit or buy.\n\n## Working with us from another country\n\nWe are based in Offenbach, a short way from Frankfurt, and travel for shoots. Write to us in English or German with the location, the dates and what you want people to do after watching.",
+        "de": "## Reise-Content für Hotels und Reiseziele\n\nWir filmen selbst vor Ort: Belgien, Rüdesheim am Rhein, ein Geheimtipp in Frankfurt und passende Unterkünfte unterwegs. Dazu gehören Kooperationen mit Hotels der Accor-Gruppe.\n\nViele unserer Zuschauer planen eigene Reisen. Deshalb zeigen wir, was sie für die Entscheidung brauchen: wie man hinkommt, wie es sich anfühlt und was es zu essen gibt.\n\n## Food-Content aus vielen Küchen\n\nIn unseren Reels geht es um indisches, nepalesisches, georgisches, vietnamesisches, italienisches, mexikanisches und deutsches Essen. Gutes vegetarisches Essen in Europa ist eines unserer festen Themen, denn danach fragen Reisende aus Indien oft zuerst.\n\n## Warum ein kleines Creator-Duo die richtige Wahl sein kann\n\nEin großer Account bringt Reichweite in vielen verschiedenen Gruppen. Wir bringen eine klar umrissene Gruppe: indische und internationale Expats in Deutschland und Europa. Wenn das Ihre Kundschaft ist, geht weniger Budget an Menschen, die nie kommen oder kaufen werden.\n\n## Zusammenarbeit aus einem anderen Land\n\nWir leben in Offenbach bei Frankfurt und reisen für Drehs. Schreiben Sie uns auf Deutsch oder Englisch: Ort, Zeitraum und was die Menschen nach dem Video tun sollen."
+      }
+    }
+  ]
 }

@@ -21,6 +21,10 @@ RewriteRule ^api(/.*)?$ - [L]
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
 
+# robots.txt and sitemap.xml always come from index.php, even if an old copy of
+# the file is still on the server (deploys add and replace files, never delete).
+RewriteRule ^(robots\.txt|sitemap\.xml)$ index.php [L]
+
 # Every page that is not a real file is rendered by index.php
 # (language, SEO tags and a crawlable copy of the content; see api/src/PageRenderer.php).
 RewriteCond %{REQUEST_FILENAME} !-f

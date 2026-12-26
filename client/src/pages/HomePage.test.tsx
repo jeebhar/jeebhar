@@ -28,6 +28,7 @@ const fullContent = (): SiteContent => ({
   services: [{ _id: 's1', title: 'Brand', shortDescription: 'a', longDescription: 'b' }],
   work: [{ _id: 'w1', title: 'South Indian', imageUrl: 'https://x/a.jpg', description: 'd' }],
   reels: [{ _id: 'r1', title: 'Food reel 01', thumbnailUrl: '', instagramUrl: 'https://i/1' }],
+  landingPages: [],
   travelReels: [
     { _id: 't1', title: 'Travel reel 01', thumbnailUrl: '', instagramUrl: 'https://i/9' },
   ],

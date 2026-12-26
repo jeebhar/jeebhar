@@ -33,6 +33,7 @@ const content: SiteContent = {
       region: 'eu',
     },
   ],
+  landingPages: [],
   travelReels: [],
   mediaKitMetrics: [],
   contact: {

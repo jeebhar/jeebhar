@@ -1,3 +1,4 @@
+export { domainRegion } from './domain-region';
 export { RegionProvider } from './RegionProvider';
 export { useRegion } from './context';
 export type { RegionValue } from './context';

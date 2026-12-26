@@ -30,12 +30,12 @@ final class PageRenderer
         'en' => [
             'about' => 'About us', 'services' => 'Our Services', 'experience' => 'Our Experience', 'work' => 'Our Work',
             'reels' => 'Our Reels', 'travel' => 'Travel Reels', 'contact' => 'Contact Us',
-            'mediaKit' => 'Media Kit', 'follow' => 'Follow us',
+            'mediaKit' => 'Media Kit', 'follow' => 'Follow us', 'more' => 'More about working with us', 'home' => 'Home',
         ],
         'de' => [
             'about' => 'Über uns', 'services' => 'Unsere Leistungen', 'experience' => 'Unsere Erfahrung', 'work' => 'Unsere Arbeit',
             'reels' => 'Unsere Reels', 'travel' => 'Reise-Reels', 'contact' => 'Kontakt',
-            'mediaKit' => 'Media Kit', 'follow' => 'Folgen Sie uns',
+            'mediaKit' => 'Media Kit', 'follow' => 'Folgen Sie uns', 'more' => 'Mehr zur Zusammenarbeit', 'home' => 'Startseite',
         ],
     ];
 
@@ -108,13 +108,16 @@ final class PageRenderer
             $legal = LegalPages::render($slug, $site['lang'], $content);
         }
         $lang = $site['lang'];
+        $landing = $legal === null ? self::landingPage($content, $slug) : null;
 
         $head = $legal !== null
             ? $this->legalHead($content, $legal['title'], $base . '/' . $slug)
-            : $this->head($content, $site, $base, $isHome);
+            : $this->head($content, $site, $base, $isHome, $landing);
         $snapshot = $legal !== null
             ? '<main class="legal-page">' . $legal['html'] . '</main>'
-            : $this->snapshot($content, $lang, $site['region']);
+            : ($landing !== null
+                ? $this->landingSnapshot($content, $landing, $lang)
+                : $this->snapshot($content, $lang, $site['region']));
         $body = $snapshot
             . '<script id="jeebhar-content" type="application/json">'
             . self::json($content)
@@ -131,7 +134,7 @@ final class PageRenderer
         $html = (string) preg_replace('#</head>#i', $head . "\n  </head>", $html, 1);
         $html = (string) preg_replace('#<div id="root">\s*</div>#i', '<div id="root">' . $body . '</div>', $html, 1);
 
-        return ['status' => ($isHome || $legal !== null) ? 200 : 404, 'html' => $html];
+        return ['status' => ($isHome || $legal !== null || $landing !== null) ? 200 : 404, 'html' => $html];
     }
 
     /**
@@ -160,30 +163,64 @@ final class PageRenderer
     }
 
     /**
-     * sitemap.xml listing the home page with all its language versions, so
-     * search engines find jeebhar.de, .in and .com and how they relate.
+     * sitemap.xml listing the home page and the landing pages, each with all
+     * its language versions, so search engines find jeebhar.de, .in and .com
+     * and how they relate. Legal pages are noindex and left out.
      *
      * @param string $lastModified date of the last content change, Y-m-d
+     * @param array<string, mixed> $content complete site content
      */
-    public function sitemap(string $requestHost, string $lastModified): string
+    public function sitemap(string $requestHost, string $lastModified, array $content = []): string
     {
         $host = $this->siteFor($requestHost)['host'];
-        $alternates = '';
-        foreach ($this->sites as $site) {
-            $alternates .= '    <xhtml:link rel="alternate" hreflang="' . self::e($site['hreflang'])
-                . '" href="https://' . self::e($site['host']) . "/\" />\n";
+        $slugs = array_column((array) ($content['landingPages'] ?? []), 'slug');
+        $urls = '';
+        foreach (['', ...$slugs] as $slug) {
+            $urls .= "  <url>\n"
+                . '    <loc>https://' . self::e($host . '/' . $slug) . "</loc>\n"
+                . '    <lastmod>' . self::e($lastModified) . "</lastmod>\n";
+            foreach ($this->alternates('/' . $slug) as $hreflang => $href) {
+                $urls .= '    <xhtml:link rel="alternate" hreflang="' . self::e($hreflang)
+                    . '" href="' . self::e($href) . "\" />\n";
+            }
+            $urls .= "  </url>\n";
         }
-        $alternates .= '    <xhtml:link rel="alternate" hreflang="x-default" href="https://'
-            . self::e($this->primary) . "/\" />\n";
 
         return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
             . "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n"
-            . "  <url>\n"
-            . '    <loc>https://' . self::e($host) . "/</loc>\n"
-            . '    <lastmod>' . self::e($lastModified) . "</lastmod>\n"
-            . $alternates
-            . "  </url>\n"
+            . $urls
             . "</urlset>\n";
+    }
+
+    /**
+     * The same page on every domain: hreflang → URL, plus x-default.
+     *
+     * @return array<string, string>
+     */
+    private function alternates(string $path): array
+    {
+        $links = [];
+        foreach ($this->sites as $site) {
+            $links[$site['hreflang']] = 'https://' . $site['host'] . $path;
+        }
+        $links['x-default'] = 'https://' . $this->primary . $path;
+        return $links;
+    }
+
+    /**
+     * The landing page at this address, or null.
+     *
+     * @param array<string, mixed> $content
+     * @return array<string, mixed>|null
+     */
+    private static function landingPage(array $content, string $slug): ?array
+    {
+        foreach ((array) ($content['landingPages'] ?? []) as $page) {
+            if ($slug !== '' && ($page['slug'] ?? '') === $slug) {
+                return $page;
+            }
+        }
+        return null;
     }
 
     /** @return array{host: string, lang: string, hreflang: string, region: string} */
@@ -208,30 +245,37 @@ final class PageRenderer
     /**
      * @param array<string, mixed> $content
      * @param array{host: string, lang: string, hreflang: string, region: string} $site
+     * @param array<string, mixed>|null $landing
      */
-    private function head(array $content, array $site, string $base, bool $isHome): string
+    private function head(array $content, array $site, string $base, bool $isHome, ?array $landing): string
     {
         $lang = $site['lang'];
         $brand = (string) ($content['brandName'] ?? 'Jeebhar');
-        $title = self::pick($content['seoTitle'] ?? null, $lang) ?: $brand;
-        $description = self::pick($content['seoDescription'] ?? null, $lang)
+        // jeebhar.in has its own title and description. Same rule as
+        // client/src/features/content/page-title.ts.
+        $india = $landing === null && $site['region'] === 'in';
+        $source = $landing ?? $content;
+        $title = ($india ? self::pick($content['seoTitleIndia'] ?? null, $lang) : '')
+            ?: self::pick($source['seoTitle'] ?? null, $lang)
+            ?: $brand;
+        $description = ($india ? self::pick($content['seoDescriptionIndia'] ?? null, $lang) : '')
+            ?: self::pick($source['seoDescription'] ?? null, $lang)
             ?: self::pick($content['heroSubheading'] ?? null, $lang);
-        $canonical = $base . '/';
+        $path = '/' . ($landing['slug'] ?? '');
+        $canonical = $base . $path;
         $ogImage = 'https://' . $this->primary . '/brand/og-image.png';
 
         $tags = [
             '<title>' . self::e($title) . '</title>',
             '<meta name="description" content="' . self::e($description) . '" />',
         ];
-        if (!$isHome) {
+        if (!$isHome && $landing === null) {
             $tags[] = '<meta name="robots" content="noindex" />';
         }
         $tags[] = '<link rel="canonical" href="' . self::e($canonical) . '" />';
-        foreach ($this->sites as $alternate) {
-            $tags[] = '<link rel="alternate" hreflang="' . self::e($alternate['hreflang'])
-                . '" href="https://' . self::e($alternate['host']) . '/" />';
+        foreach ($this->alternates($path) as $hreflang => $href) {
+            $tags[] = '<link rel="alternate" hreflang="' . self::e($hreflang) . '" href="' . self::e($href) . '" />';
         }
-        $tags[] = '<link rel="alternate" hreflang="x-default" href="https://' . self::e($this->primary) . '/" />';
 
         $og = [
             'og:type' => 'website',
@@ -249,13 +293,13 @@ final class PageRenderer
         $tags[] = '<meta name="twitter:image" content="' . self::e($ogImage) . '" />';
 
         $hero = (string) ($content['heroImageUrl'] ?? '');
-        if ($hero !== '') {
+        if ($hero !== '' && $landing === null) {
             // The hero photo is the largest thing on screen: fetch it with the page.
             $tags[] = '<link rel="preload" as="image" href="' . self::e($hero) . '" />';
         }
 
         $tags[] = '<script type="application/ld+json">'
-            . self::json($this->structuredData($content, $site, $base, $title, $description, $ogImage))
+            . self::json($this->structuredData($content, $site, $base, $canonical, $title, $description, $ogImage, $landing))
             . '</script>';
 
         return "\n    " . implode("\n    ", $tags);
@@ -267,15 +311,18 @@ final class PageRenderer
      *
      * @param array<string, mixed> $content
      * @param array{host: string, lang: string, hreflang: string, region: string} $site
+     * @param array<string, mixed>|null $landing
      * @return array<string, mixed>
      */
     private function structuredData(
         array $content,
         array $site,
         string $base,
+        string $canonical,
         string $title,
         string $description,
-        string $image
+        string $image,
+        ?array $landing
     ): array {
         $lang = $site['lang'];
         $contact = (array) ($content['contact'] ?? []);
@@ -312,7 +359,8 @@ final class PageRenderer
             'url' => 'https://' . $this->primary . '/',
             'logo' => 'https://' . $this->primary . '/brand/jeebhar-logo@2x.png',
             'image' => $image,
-            'description' => $description,
+            // The business, not the page: the same on every page.
+            'description' => self::pick($content['seoDescription'] ?? null, $lang) ?: $description,
             'email' => (string) ($contact['email'] ?? ''),
             'telephone' => (string) ($contact['phone'] ?? ''),
             'address' => count($address) > 1 ? $address : null,
@@ -326,6 +374,27 @@ final class PageRenderer
             ],
         ], static fn ($value) => $value !== null && $value !== '' && $value !== []);
 
+        $page = [
+            '@type' => 'WebPage',
+            '@id' => $canonical . '#webpage',
+            'url' => $canonical,
+            'name' => $title,
+            'description' => $description,
+            'inLanguage' => $site['hreflang'],
+            'isPartOf' => ['@id' => $base . '/#website'],
+            'about' => ['@id' => $orgId],
+        ];
+        $graph = [$page];
+        if ($landing !== null) {
+            $graph[] = [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => $organization['name'], 'item' => $base . '/'],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => self::pick($landing['navLabel'] ?? null, $lang)],
+                ],
+            ];
+        }
+
         return [
             '@context' => 'https://schema.org',
             '@graph' => [
@@ -334,10 +403,13 @@ final class PageRenderer
                     '@type' => 'WebSite',
                     '@id' => $base . '/#website',
                     'url' => $base . '/',
-                    'name' => $title,
+                    // The site name Google shows above a result: the brand, not the page title.
+                    'name' => $organization['name'],
+                    'alternateName' => $site['host'],
                     'inLanguage' => $site['hreflang'],
                     'publisher' => ['@id' => $orgId],
                 ],
+                ...$graph,
             ],
         ];
     }
@@ -380,12 +452,29 @@ final class PageRenderer
                 . '</section>';
         }
 
+        $out[] = self::landingLinks($content, $lang, null);
+
         $out[] = self::section('services', $l['services'], array_map(
             static fn (array $s): string => '<h3>' . self::e(self::pick($s['title'] ?? null, $lang)) . '</h3><p>'
                 . self::e(self::pick($s['longDescription'] ?? null, $lang)) . '</p>',
             (array) ($content['services'] ?? [])
         ));
 
+        $out[] = $this->proof($content, $lang, $region);
+        $out[] = '</main>';
+
+        return implode('', $out);
+    }
+
+    /**
+     * What every page ends with: numbers, work and reels of one region, contact.
+     *
+     * @param array<string, mixed> $content
+     */
+    private function proof(array $content, string $lang, string $region): string
+    {
+        $l = self::LABELS[$lang];
+        $out = [];
         $out[] = self::section('experience', $l['experience'], array_map(
             static fn (array $m): string => '<strong>' . self::e((string) ($m['value'] ?? '')) . '</strong> '
                 . self::e(self::pick($m['label'] ?? null, $lang)),
@@ -427,9 +516,53 @@ final class PageRenderer
             . '</address>'
             . ($social !== [] ? '<p>' . self::e($l['follow']) . ': ' . implode(' · ', $social) . '</p>' : '')
             . '</section>';
-        $out[] = '</main>';
 
         return implode('', $out);
+    }
+
+    /**
+     * A landing page as plain semantic HTML; the app draws the same content
+     * (client/src/pages/LandingPage.tsx).
+     *
+     * @param array<string, mixed> $content
+     * @param array<string, mixed> $page
+     */
+    private function landingSnapshot(array $content, array $page, string $lang): string
+    {
+        $body = '';
+        foreach (preg_split('/\n\s*\n/', self::pick($page['body'] ?? null, $lang)) ?: [] as $block) {
+            $block = trim($block);
+            if (str_starts_with($block, '## ')) {
+                $body .= '<h2>' . self::e(trim(substr($block, 3))) . '</h2>';
+            } elseif ($block !== '') {
+                $body .= '<p>' . self::e($block) . '</p>';
+            }
+        }
+
+        return '<main id="main"><p><a href="/">' . self::e((string) ($content['brandName'] ?? 'Jeebhar') . ' – ' . self::LABELS[$lang]['home']) . '</a></p>'
+            . '<h1>' . self::e(self::pick($page['heading'] ?? null, $lang)) . '</h1>'
+            . '<p>' . self::e(self::pick($page['intro'] ?? null, $lang)) . '</p>'
+            . $body
+            . $this->proof($content, $lang, (string) ($page['region'] ?? 'all'))
+            . self::landingLinks($content, $lang, (string) $page['slug'])
+            . '</main>';
+    }
+
+    /**
+     * Links to the landing pages, so crawlers find them from every page.
+     *
+     * @param array<string, mixed> $content
+     */
+    private static function landingLinks(array $content, string $lang, ?string $except): string
+    {
+        $links = [];
+        foreach ((array) ($content['landingPages'] ?? []) as $page) {
+            if (($page['slug'] ?? '') !== '' && $page['slug'] !== $except) {
+                $links[] = '<a href="/' . self::e((string) $page['slug']) . '">'
+                    . self::e(self::pick($page['navLabel'] ?? null, $lang)) . '</a>';
+            }
+        }
+        return self::section('more', self::LABELS[$lang]['more'], $links);
     }
 
     /** @param array<int, string> $items */

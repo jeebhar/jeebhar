@@ -36,10 +36,11 @@ try {
         exit;
     }
     if ($path === '/sitemap.xml') {
+        $content = (new ContentRepository($config->dataDir(), __DIR__ . '/api/seed/default-content.json'))->get();
         $stored = $config->dataDir() . '/content.json';
         $changed = is_file($stored) ? filemtime($stored) : filemtime(__DIR__ . '/api/seed/default-content.json');
         header('Content-Type: application/xml; charset=utf-8');
-        echo $renderer->sitemap($host, date('Y-m-d', $changed ?: time()));
+        echo $renderer->sitemap($host, date('Y-m-d', $changed ?: time()), $content);
         exit;
     }
 

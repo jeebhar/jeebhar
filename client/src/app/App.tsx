@@ -4,14 +4,17 @@ import { AdminPage } from '../pages/AdminPage';
 import { Footer } from '../components/layout/Footer';
 import { Header } from '../components/layout/Header';
 import { HomePage } from '../pages/HomePage';
+import { LandingPage } from '../pages/LandingPage';
 import { LegalPage } from '../features/legal/LegalPage';
 import { legalSlugFromPath } from '../features/legal/legal.api';
 import { PageError, PageLoading } from '../components/layout/PageState';
 import { resolveMediaKitUrl } from '../utils/content';
 import { scrollToHashSection } from '../utils/scroll';
 import { localizeContent } from '../features/content/localize';
+import { landingPageAt, pageTitle } from '../features/content/page-title';
 import { useHashRoute } from '../hooks/use-hash-route';
 import { useI18n } from '../i18n';
+import { domainRegion } from '../region';
 import { useSiteContent } from '../features/content/hooks/use-site-content';
 import type { SiteContentDocument } from '../models/site-content.model';
 
@@ -45,6 +48,15 @@ export const App = () => {
     }
   }, [content]);
 
+  // /influencer-germany etc.: real paths too, with their text in the content.
+  const landing = localized ? landingPageAt(localized, window.location.pathname) : null;
+
+  // The same title the server sent, following the EN | DE toggle. Legal pages set their own.
+  const title = current ? pageTitle(current, language, landing, domainRegion()) : '';
+  useEffect(() => {
+    if (title && !legalSlug) document.title = title;
+  }, [title, legalSlug]);
+
   // Coming from a subpage to /#section: scroll there once the content is drawn.
   const ready = current !== null;
   useEffect(() => {
@@ -76,8 +88,18 @@ export const App = () => {
         brandName={localized.brandName}
         mediaKitUrl={resolveMediaKitUrl(localized.mediaKitUrl)}
       />
-      {legalSlug ? <LegalPage slug={legalSlug} /> : <HomePage content={localized} />}
-      <Footer brandName={localized.brandName} contact={localized.contact} />
+      {legalSlug ? (
+        <LegalPage slug={legalSlug} />
+      ) : landing ? (
+        <LandingPage page={landing} content={localized} />
+      ) : (
+        <HomePage content={localized} />
+      )}
+      <Footer
+        brandName={localized.brandName}
+        contact={localized.contact}
+        landingPages={localized.landingPages}
+      />
     </>
   );
 };

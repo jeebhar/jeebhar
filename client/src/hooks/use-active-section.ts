@@ -23,6 +23,11 @@ export const useActiveSection = (sectionIds: readonly string[]): string => {
       return;
     }
 
+    if (!document.getElementById(sectionIds[0] ?? '')) {
+      // A landing page: it shares some sections, but "Home" is not where we are.
+      setActive('');
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
